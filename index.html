@@ -209,6 +209,13 @@ html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 56px)}
 .mg-card .cta{margin-top:.4rem}
 .mg-card .note{margin:.8rem 0 0}
 .b2b{background:var(--card);border-bottom:1px solid var(--line);text-align:center;padding:.6rem 1rem;font:500 .9rem/1.45 Manrope,system-ui,sans-serif}.b2b a{color:var(--fg);text-decoration:none}.b2b strong{font:700 .9rem Sora,system-ui,sans-serif}.b2b .go{font-weight:700;white-space:nowrap;text-decoration:underline;text-decoration-color:var(--acc);text-decoration-thickness:2px;text-underline-offset:3px}.b2b a:hover .go{color:var(--acc)}.b2b a:focus-visible{outline:2px solid var(--acc);outline-offset:3px;border-radius:4px}
+
+.nav-logo{flex:none;display:flex;align-items:center;background:#fff;border-radius:8px;padding:.25rem .5rem;margin:.35rem .4rem .35rem 1rem}
+.nav-logo img{display:block;height:28px;width:auto}
+.hero-photo{margin:1.75rem 0 0}
+.hero-photo img{display:block;width:100%;height:auto;max-width:260px;aspect-ratio:1/1;object-fit:cover;border-radius:20px;box-shadow:0 18px 40px rgba(0,0,0,.35)}
+@media(min-width:861px){.hero .hero-grid{max-width:1000px;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);grid-template-areas:"txt photo" "facts photo";column-gap:3rem;align-items:center}.hero-txt{grid-area:txt}.hero-photo{grid-area:photo;margin:0}.hero-photo img{max-width:none}.hero .facts{grid-area:facts}}
+@media(max-width:700px){.nav-logo{margin-left:.6rem;padding:.2rem .4rem}.nav-logo img{height:22px}}
 </style>
 <script data-goatcounter="https://academiadovendedor.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </head>
@@ -216,16 +223,17 @@ html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 56px)}
 
 <div class="b2b"><a id="b2b-bar" href="https://wa.me/351936047257?text=Ol%C3%A1%20Jo%C3%A3o%2C%20tenho%20uma%20equipa%20comercial%20e%20gostava%20de%20saber%20mais%20sobre%20a%20forma%C3%A7%C3%A3o%20presencial%20para%20equipas." target="_blank" rel="noopener"><strong>Gere uma equipa comercial?</strong> Formação presencial para equipas · <span class="go">Fale comigo →</span></a></div>
 <div class="prog" aria-hidden="true"></div>
-<nav class="nav" aria-label="Secções da página"><div class="nav-in"><a href="#para-quem">Para quem é</a><a href="#problema">O problema</a><a href="#aulas">As sessões</a><a href="#diferente">Porque é diferente</a><a href="#quem-sou-eu">Quem sou eu</a><a href="#conversas">Conversas</a><a href="#recebe">O que recebe</a><a href="#preco">Preço</a><a href="#faq">Perguntas</a><a href="#duvidas">Dúvidas</a></div><a class="cta nav-cta" href="#preco">Quero começar</a></nav>
+<nav class="nav" aria-label="Secções da página"><a class="nav-logo" href="#" aria-label="Academia do Vendedor, voltar ao topo"><img src="img/logo.png" alt="Academia do Vendedor" width="56" height="36"></a><div class="nav-in"><a href="#para-quem">Para quem é</a><a href="#problema">O problema</a><a href="#aulas">As sessões</a><a href="#conversas">Conversas</a><a href="#diferente">Porque é diferente</a><a href="#quem-sou-eu">Quem sou eu</a><a href="#recebe">O que recebe</a><a href="#preco">Preço</a><a href="#faq">Perguntas</a><a href="#duvidas">Dúvidas</a></div><a class="cta nav-cta" href="#preco">Quero começar</a></nav>
 <header class="hero">
-<div class="w">
-<div class="logo"><img src="img/logo.png" alt="Academia do Vendedor" width="84" height="54"></div>
+<div class="w hero-grid">
+<div class="hero-txt">
 <h1>Pare de <span class="hl">perder clientes</span>. Aprenda a abordar, acompanhar e fechar, passo a passo, comigo.</h1>
 <p class="meta">Mentoria individual online · 3 sessões de 60 minutos · Para quem vende a clientes em Portugal ou no Brasil</p>
 <p>Em 3 sessões individuais comigo, online, aprende o método da Academia do Vendedor, do primeiro contacto ao fecho: abordar sem soar a mais um vendedor, responder a quem lhe escreve primeiro começando pelo contexto, fazer follow-up sem perseguir e descobrir a objeção real antes de pedir a decisão.</p>
 <a class="cta" href="#preco">Quero começar</a>
 <p class="sub"><span data-p="hero">€147 até 31 de dezembro</span> · Garantia de 7 dias a contar da 1.ª sessão · <a href="#conversas" style="color:#fff">Veja conversas reais ↓</a></p>
-<p class="sub mg-hook" hidden><a href="#mini-guia" style="color:#fff">Ainda a decidir? Comece pelo mini-guia de <span data-p="mg">€9,90</span> ↓</a></p>
+</div>
+<figure class="hero-photo"><img src="img/joao.jpg" alt="João, o mentor da Academia do Vendedor" width="640" height="640" fetchpriority="high"></figure>
 <ul class="facts"><li><b>3</b>sessões individuais</li><li><b>60 min</b>cada sessão</li><li><b>7 dias</b>de garantia</li></ul>
 </div>
 </header>
@@ -235,12 +243,12 @@ html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 56px)}
 <section id="para-quem">
 <div class="w">
 <h2>Para quem é</h2>
-<p>Esta mentoria é para si se vende a clientes em Portugal, se vende a clientes no Brasil, ou se vende no Brasil e quer chegar também a clientes em Portugal. Venha de Portugal ou do Brasil, viva onde viver.</p>
+<p>Para quem vende a clientes <strong>em Portugal ou no Brasil</strong>, ou vende no Brasil e quer chegar também a Portugal. Viva onde viver.</p>
 <ul class="ck">
-<li>Vende e sente que os resultados ficam abaixo do que consegue.</li>
-<li>Vende por instinto, mas sem método, e o medo do “não” trava as suas vendas.</li>
-<li>Aborda clientes, ou recebe pedidos de informação, por mensagem ou por chamada, e eles deixam de lhe responder.</li>
-<li>Quer conhecer o tom e a forma de decidir dos clientes em Portugal, sejam particulares ou empresas.</li>
+<li>Vende e sente que os <strong>resultados ficam abaixo</strong> do que consegue.</li>
+<li>Vende por instinto, <strong>sem método</strong>, e o medo do “não” trava-o.</li>
+<li>Aborda clientes ou recebe pedidos de informação, e eles <strong>deixam de responder</strong>.</li>
+<li>Quer conhecer <strong>o tom e a forma de decidir</strong> dos clientes em Portugal, particulares ou empresas.</li>
 </ul>
 <p class="not"><strong>Não é para si</strong> se procura frases prontas para copiar ou resultados sem pôr nada em prática. Aqui aprende a ler o cliente e a decidir o que dizer.</p>
 </div>
@@ -250,12 +258,12 @@ html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 56px)}
 <div class="w">
 <h2>O problema</h2>
 <p><strong>Já sabe que tem de ouvir o cliente. O difícil é saber o que perguntar, quando avançar e o que responder quando ele diz «preciso de pensar».</strong></p>
-<p>A venda tem 4 passos: <strong>contacto, abordagem, follow-up e fecho</strong>. A maioria dos vendedores só se preocupa com o último e deixa os restantes ao acaso. Por isso, a meio do caminho, o cliente deixa de responder.</p>
-<div class="card"><h3>Na abordagem</h3><p style="margin:0">A primeira mensagem é demasiado comercial: o cliente vê-a como mais um vendedor e ignora-a. E quando é o cliente a escrever primeiro, a resposta vai direta ao preço ou à lista de serviços, antes de perceber o que ele procura.</p></div>
-<div class="card"><h3>No follow-up</h3><p style="margin:0">O follow-up não é perseguição, é processo: serve para compreender a dor real do cliente e ajudá-lo a tomar uma decisão, sem pressão e sem desaparecer.</p></div>
-<div class="card"><h3>No fecho</h3><p style="margin:0">O cliente começa por dar uma desculpa que não é o problema real. O segredo é descobrir a verdadeira objeção e dar o seguimento estratégico que desata o nó e fecha a venda.</p></div>
-<p>Em Portugal há ainda mais uma dificuldade: os clientes, sejam particulares ou empresas, têm o seu tom, o seu nível de formalidade e a sua forma de decidir. Quem ainda não os conhece, venha de onde vier, pode nem chegar ao passo seguinte.</p>
-<p>Saber que vender é entender pessoas não chega. Nas 3 sessões aprende <strong>como</strong> se faz, passo a passo, para aplicar logo nas suas conversas.</p>
+<p>A venda tem 4 passos: <strong>contacto, abordagem, follow-up e fecho</strong>. A maioria só cuida do último. Por isso, a meio do caminho, <strong>o cliente deixa de responder</strong>.</p>
+<div class="card"><h3>Na abordagem</h3><p style="margin:0">A primeira mensagem soa a vendedor e é ignorada. E quando é o cliente a escrever, a resposta vai <strong>direta ao preço</strong>, antes de perceber o que ele procura.</p></div>
+<div class="card"><h3>No follow-up</h3><p style="margin:0">Follow-up não é perseguição, é <strong>processo</strong>: perceber a dor real e ajudar o cliente a decidir, sem pressão e sem desaparecer.</p></div>
+<div class="card"><h3>No fecho</h3><p style="margin:0">O cliente começa por dar uma desculpa. O segredo é <strong>descobrir a objeção real</strong> e dar o passo que desata o nó e fecha a venda.</p></div>
+<p>Em Portugal há mais uma dificuldade: <strong>o tom, a formalidade e a forma de decidir</strong> dos clientes. Quem não os conhece pode nem chegar ao passo seguinte.</p>
+<p>Saber que vender é entender pessoas não chega. Nas 3 sessões aprende <strong>como</strong> se faz, para aplicar logo nas suas conversas.</p>
 </div>
 </section>
 
@@ -269,33 +277,6 @@ html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 56px)}
 <p style="margin:1rem 0 0"><strong>Os 5 passos do fecho, cada um a acrescentar valor ao cliente:</strong></p>
 <ol class="steps"><li>Perceber a necessidade real: a dor aparente e a dor real, com as 4 perguntas de descoberta</li><li>Mostrar o custo de continuar como está, com os números do próprio cliente</li><li>Apresentar a solução ligada ao que ele disse</li><li>Tratar as objeções: descobrir a objeção real, isolar a objeção ao preço e responder a «preciso de pensar»</li><li>Pedir a decisão sem pressão, deixando o cliente dizer por ele o valor que vê</li></ol></div>
 <p>Aqui, a mentalidade não é motivação vazia: cada sessão termina numa ação concreta e mensurável.</p>
-</div>
-</section>
-
-<section id="diferente">
-<div class="w">
-<h2>Porque é diferente</h2>
-<div class="tiles">
-<div class="tile"><h3>Individual, de verdade</h3><p>As sessões são individuais: o ritmo, as perguntas e os exemplos são os seus, não os de uma turma de vinte pessoas.</p></div>
-<div class="tile"><h3>Feita para vender em Portugal</h3><p>O tom, a formalidade e a forma de decidir dos clientes em Portugal, particulares e empresas, fazem parte do método, venha de Portugal ou do Brasil.</p></div>
-<div class="tile"><h3>Sem frases para decorar</h3><p>Vai aprender a ler o cliente e a escolher a pergunta certa em cada momento. As frases decoradas notam-se. O método não.</p></div>
-<div class="tile"><h3>Prova real</h3><p>Mais abaixo pode ver as minhas conversas, do primeiro “não” ao pagamento. É o mesmo método que ensino.</p></div>
-</div>
-</div>
-</section>
-
-<section id="quem-sou-eu">
-<div class="w">
-<h2>Quem sou eu</h2>
-<div class="about">
-<img src="img/joao.jpg" alt="João, fundador da Academia do Vendedor" width="640" height="640">
-<div>
-<p>Sou o João, sou português e faço vendas e abordagens a clientes por mensagem, por chamada e em reuniões presenciais. Conheço por dentro como as empresas em Portugal decidem: quem responde, quem ignora e porquê.</p>
-<p>Vendo os meus próprios serviços a empresas portuguesas, de oficinas a clínicas e formadores. Mais abaixo tem duas dessas conversas, do início ao pagamento.</p>
-<p>Criei este método para quem quer vender mais e conduzir melhor as conversas com os clientes, em Portugal ou no Brasil.</p>
-</div>
-</div>
-<dialog class="lb" aria-label="Captura ampliada"><img alt=""><p></p><div class="lb-nav"><button type="button" class="pv">‹ Anterior</button><button type="button" class="x">Fechar</button><button type="button" class="nx">Seguinte ›</button></div></dialog>
 </div>
 </section>
 
@@ -329,6 +310,35 @@ html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 56px)}
 <p class="note">Nomes, contactos, fotografias e dados de pagamento estão tapados para proteger os clientes.</p>
 </div>
 </section>
+
+<section id="diferente">
+<div class="w">
+<h2>Porque é diferente</h2>
+<div class="tiles">
+<div class="tile"><h3>Individual, de verdade</h3><p>As sessões são individuais: o ritmo, as perguntas e os exemplos são os seus, não os de uma turma de vinte pessoas.</p></div>
+<div class="tile"><h3>Adaptada a Portugal e ao Brasil</h3><p>Cada mercado decide de forma diferente: em Portugal, o tom formal e a cautela dos clientes, particulares e empresas; no Brasil, uma abordagem mais direta. Venda num mercado ou nos dois.</p></div>
+<div class="tile"><h3>Sem frases para decorar</h3><p>Vai aprender a ler o cliente e a escolher a pergunta certa em cada momento. As frases decoradas notam-se. O método não.</p></div>
+<div class="tile"><h3>Prova real</h3><p>Mais acima pode ver as minhas conversas, do primeiro “não” ao pagamento. É o mesmo método que ensino.</p></div>
+</div>
+</div>
+</section>
+
+<section id="quem-sou-eu">
+<div class="w">
+<h2>Quem sou eu</h2>
+<div class="about">
+<img src="img/joao.jpg" alt="João, fundador da Academia do Vendedor" width="640" height="640">
+<div>
+<p>Sou o João, sou português e faço vendas e abordagens a clientes por mensagem, por chamada e em reuniões presenciais. Conheço por dentro como as empresas em Portugal decidem: quem responde, quem ignora e porquê.</p>
+<p>Vendo os meus próprios serviços a empresas portuguesas, de oficinas a clínicas e formadores. Mais acima tem três dessas conversas, do início ao pagamento.</p>
+<p>Criei este método para quem quer vender mais e conduzir melhor as conversas com os clientes, em Portugal ou no Brasil.</p>
+</div>
+</div>
+<dialog class="lb" aria-label="Captura ampliada"><img alt=""><p></p><div class="lb-nav"><button type="button" class="pv">‹ Anterior</button><button type="button" class="x">Fechar</button><button type="button" class="nx">Seguinte ›</button></div></dialog>
+</div>
+</section>
+
+
 
 <section id="recebe">
 <div class="w">
