@@ -20,7 +20,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
 <script>
 // Links de compra. Enquanto estiverem vazios, o botão abre o WhatsApp.
-var LINK_KIT = "";
+var LINK_KIT_PT = "https://pay.hotmart.com/M109113989H?off=mm1xy282"; // Hotmart, Kit Portugal
+var LINK_KIT_BR = "https://pay.hotmart.com/L109114274T?off=5h4ozzdl"; // Hotmart, Kit Brasil
 var LINK_AULAS_197 = "";
 
 var CHECKOUT_147 = "https://buy.stripe.com/4gMfZ9fXbaF4fOw3Sh4ow00"; // só até 31 de dezembro de 2026
@@ -304,6 +305,8 @@ legend{font:700 1.12rem Sora,system-ui,sans-serif;padding:0;margin-bottom:.7rem;
 .nen{margin:1.1rem 0 0;font-size:.98rem;color:#D5DEF8}.nen a{color:#fff;font-weight:700}
 .ind{margin:.4rem 0 1.4rem}.ind b{color:var(--acc)}
 .dif dt a{color:var(--acc);text-underline-offset:4px}
+
+.val .esc{margin:1rem 0 .7rem;font:700 1rem Sora,system-ui,sans-serif}.val .cta+.cta{margin-top:.7rem}.val .cta-alt{color:#fff}
 </style>
 <script data-goatcounter="https://academiadovendedor.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </head>
@@ -384,8 +387,8 @@ legend{font:700 1.12rem Sora,system-ui,sans-serif;padding:0;margin-bottom:.7rem;
 <h2>Perguntas frequentes</h2>
 <details><summary>Por que solução devo começar?</summary><p>Se vende sozinho e quer saber o que escrever em cada passo, pelo Kit de Conversas. Se quer perceber onde perde vendas, pelas Aulas + Análise. Se tem muitas conversas todas as semanas, pelo Acompanhamento 1:1. Numa empresa, depende de faltar organização, capacidade de resposta ou pessoas: as duas perguntas no topo da página ajudam a escolher.</p></details>
 <details><summary>Estou a começar nas vendas. Isto é para mim?</summary><p>Sim. O Kit e as Aulas + Análise partem do primeiro contacto com o cliente. Para a análise individual, convém já ter pelo menos uma conversa real.</p></details>
-<details><summary>Quando tenho acesso?</summary><p>O Kit é um PDF para começar a usar logo. As 3 aulas ficam disponíveis em janeiro de 2027, e a data confirma-se consigo antes de pagar. A análise individual marca-se na data que combinarmos.</p></details>
-<details><summary>Como começo?</summary><p>Responda às duas perguntas no topo da página, ou escolha uma solução. Se vende sozinho, confirmo consigo a solução e envio-lhe o pagamento. Se é uma empresa, a primeira conversa serve para perceber o que procura, e a proposta segue por escrito.</p></details>
+<details><summary>Quando tenho acesso?</summary><p>O Kit é um PDF para começar a usar logo. A data em que recebe as 3 aulas confirma-se consigo antes de pagar. A análise individual marca-se na data que combinarmos.</p></details>
+<details><summary>Como começo?</summary><p>Responda às duas perguntas no topo da página, ou escolha uma solução. O Kit compra-se diretamente aqui. Nas Aulas + Análise e no Acompanhamento 1:1, falamos primeiro e envio-lhe o pagamento. Se é uma empresa, a primeira conversa serve para perceber o que procura, e a proposta segue por escrito.</p></details>
 <details><summary>Isto serve para a minha área de vendas?</summary><p>O método é o mesmo por mensagem, por chamada ou presencialmente. O foco é a mensagem e a chamada, tanto quando o cliente escreve primeiro como quando é a pessoa que vende a fazer o primeiro contacto.</p></details>
 <details><summary>Posso mostrar conversas com clientes meus?</summary><p>Pode. Tape os nomes, as fotografias e os números antes de as enviar. As conversas servem só para a análise.</p></details>
 <details><summary>Vendo no Brasil, ou sou do Brasil e vendo em Portugal. Serve para mim?</summary><p>Sim. O método é o mesmo, e a forma de conversar adapta-se ao mercado. Para quem vende em Portugal, trabalhamos também o tom, a formalidade e a desconfiança inicial dos clientes.</p></details>
@@ -416,7 +419,7 @@ legend{font:700 1.12rem Sora,system-ui,sans-serif;padding:0;margin-bottom:.7rem;
 
 <script>
 {
-const LINKS={kit:LINK_KIT,aulas:LINK_AULAS_197};
+const LINKS={aulas:LINK_AULAS_197};
 // Até 31 de dezembro de 2026 mostra também o formato de 147 €. Desaparece sozinho a 1 de janeiro. Para testar: ?ver=2027
 const ATE31=Date.now()<Date.UTC(2027,0,1)&&!/[?&]ver=2027/.test(location.search);
 const WA=WHATSAPP_NUMERO,MAIL="contacto.academiadovendedor@gmail.com";
@@ -426,11 +429,11 @@ const O={
 kit:{p:"s",n:"Kit de Conversas",i:"quem vende por mensagem e quer saber o que perguntar e responder em cada passo.",r:"Perguntas, follow-ups e respostas a objeções para cada fase da conversa de venda.",
 f:[["Abordagem","Passar do primeiro contacto à conversa sem apresentar logo o serviço."],["Perguntas de descoberta","Chegar à necessidade real do cliente antes de falar de valores."],["Tratamento de objeções","Respostas para «está caro», «vou pensar» e outras objeções frequentes."],["Follow-up e reativação","O que escrever a quem pediu o preço, adiou ou deixou de responder."],["Folha de diagnóstico e métricas","Registar cada conversa e ver em que fase se perde mais."]],
 c:["Já usa scripts?","Script comum",[["Diz o que escrever","Mostra o que perguntar e quando avançar"],["Igual para todos os clientes","Ajusta-se ao que cada pessoa responde"],["Acaba no envio do preço","Continua até haver uma decisão"]]],
-v:"€47",d:"PDF para aplicar já nas suas conversas. 15 dias de garantia. No Brasil, R$247. Se subir de solução nos 30 dias seguintes, este valor é descontado.",b:"Quero o Kit"},
+v:"€47",d:"PDF para aplicar já nas suas conversas. R$247 para quem compra no Brasil. 15 dias de garantia. Se subir de solução nos 30 dias seguintes, este valor é descontado.",b:"Quero o Kit"},
 aulas:{p:"s",n:"Aulas + Análise",i:"quem já fala com clientes e quer aprender o processo todo e ver onde uma conversa sua parou.",r:"O método completo em 3 aulas gravadas e a análise individual de uma conversa sua.",
 f:[["Mentalidade de vendas","Consistência e critério, também nas semanas com menos resultados."],["Abordagem e perfis de cliente","Reconhecer o cliente direto, analítico, calmo ou emotivo e adaptar a conversa."],["Follow-up e fecho por acordos","Conduzir a decisão por passos, sem pressão."],["Análise individual de 60 minutos","Uma conversa sua, vista comigo online: a fase onde parou, porquê e o que corrigir."]],
 c:["Já fez formação em vendas?","Formação comum",[["Exemplos de outros","Uma conversa sua analisada"],["Técnicas soltas","Um processo, do contacto ao fecho"],["Termina na última aula","Termina com a correção a aplicar"]]],
-v:"€197",d:"As 3 aulas ficam disponíveis em janeiro de 2027, e a data confirma-se consigo antes de pagar. 7 dias de garantia desde a compra. Se comprou o Kit há menos de 30 dias, o valor dele é descontado.",b:"Quero as Aulas + Análise"},
+v:"€197",d:"A data em que recebe as 3 aulas confirma-se consigo antes de pagar. 7 dias de garantia desde a compra. Se comprou o Kit há menos de 30 dias, o valor dele é descontado.",b:"Quero as Aulas + Análise"},
 um:{p:"s",n:"Acompanhamento 1:1",i:"quem tem conversas novas todas as semanas e quer corrigi-las com regularidade.",r:"Três meses de trabalho sobre as suas conversas reais, com tarefas e métricas.",
 f:[["Sessões individuais online","Trabalhamos as oportunidades que tem em aberto."],["Uma tarefa por sessão","Aplicada nas suas vendas e revista na sessão seguinte."],["Análise escrita entre sessões","Até 2 conversas por semana, corrigidas por escrito, também quando não há sessão."],["Métricas por fase","Abordagens, respostas, propostas e vendas, para decidir o que corrigir primeiro."],["Aulas gravadas incluídas","O método fica consigo, e as sessões ficam para a prática."]],
 c:["Já conhece a teoria?","Mentoria comum",[["Conselhos gerais","Correção das suas conversas"],["Aplica sozinho","Cada tarefa é revista"],["Avalia-se por sensação","Avalia-se por métricas"]]],
@@ -474,7 +477,7 @@ const $=i=>document.getElementById(i);
 const conta=n=>{try{window.goatcounter&&window.goatcounter.count&&window.goatcounter.count({path:n,title:n,event:true})}catch(x){}};
 const msg=(k,pr)=>"Olá João, vim do site."+(pr?" A minha prioridade: "+pr.charAt(0).toLowerCase()+pr.slice(1)+".":"")+" Quero saber mais sobre: "+O[k].n+".";
 const corpo=(k,pr)=>{const o=O[k],m=encodeURIComponent(msg(k,pr)),h=LINKS[k]||"https://wa.me/"+WA+"?text="+m;
-return `<p class="ind"><b>Indicado para:</b> ${o.i}</p><div class="sg"><dl>${o.f.map(x=>`<dt>${x[0]}</dt><dd>${x[1]}</dd>`).join("")}</dl><div class="val"><b${o.v?"":' class="t"'}>${o.v||o.t}</b><p>${o.d}</p><a class="cta" data-sol="${k}" href="${h}" target="_blank" rel="noopener">${o.b}</a>${o.e||""}<a class="mail" href="mailto:${MAIL}?subject=${encodeURIComponent(o.n)}&body=${m}">Ou por e-mail:<br>${MAIL}</a></div>${o.x||""}<div class="cmp"><h3>${o.c[0]} Veja a diferença</h3><table><thead><tr><th>${o.c[1]}</th><th>Com mentalidade de vendas</th></tr></thead><tbody>${o.c[2].map(x=>`<tr><td>${x[0]}</td><td>${x[1]}</td></tr>`).join("")}</tbody></table></div></div>`};
+return `<p class="ind"><b>Indicado para:</b> ${o.i}</p><div class="sg"><dl>${o.f.map(x=>`<dt>${x[0]}</dt><dd>${x[1]}</dd>`).join("")}</dl><div class="val"><b${o.v?"":' class="t"'}>${o.v||o.t}</b><p>${o.d}</p>${k==="kit"?`<p class="esc">Onde estão os seus clientes?</p><a class="cta" data-sol="kit-portugal" href="${LINK_KIT_PT}" target="_blank" rel="noopener">Quero o Kit Portugal</a><a class="cta cta-alt" data-sol="kit-brasil" href="${LINK_KIT_BR}" target="_blank" rel="noopener">Quero o Kit Brasil</a><a class="mail" data-sol="kit-duvidas" href="${h}" target="_blank" rel="noopener">Tem dúvidas? Fale comigo no WhatsApp</a>`:`<a class="cta" data-sol="${k}" href="${h}" target="_blank" rel="noopener">${o.b}</a>`}${o.e||""}<a class="mail" href="mailto:${MAIL}?subject=${encodeURIComponent(o.n)}&body=${m}">Ou por e-mail:<br>${MAIL}</a></div>${o.x||""}<div class="cmp"><h3>${o.c[0]} Veja a diferença</h3><table><thead><tr><th>${o.c[1]}</th><th>Com mentalidade de vendas</th></tr></thead><tbody>${o.c[2].map(x=>`<tr><td>${x[0]}</td><td>${x[1]}</td></tr>`).join("")}</tbody></table></div></div>`};
 for(const g of ["s","e"])$("l"+g).innerHTML=Object.keys(O).filter(k=>O[k].p===g).map(k=>`<details id="s-${k}"><summary><span><strong>${O[k].n}</strong><span>${O[k].r}</span></span></summary>${corpo(k)}</details>`).join("");
 const marca=(sel,b)=>document.querySelectorAll(sel).forEach(x=>x.setAttribute("aria-pressed",x===b));
 document.querySelectorAll(".q1").forEach(b=>b.addEventListener("click",()=>{marca(".q1",b);$("quiz").classList.add("ok");$("res").hidden=true;$("dif").hidden=false;const v=b.dataset.v;
