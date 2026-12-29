@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Do Contacto ao Fecho | Academia do Vendedor</title>
-<meta name="description" content="Mentoria individual de vendas, online: 3 sessões de 60 minutos para abordar, responder a quem lhe escreve, fazer follow-up e fechar com clientes. Para quem vende em Portugal ou no Brasil, ou vende no Brasil e quer chegar também a Portugal. Garantia de 7 dias.">
+<meta name="description" content="Aprenda a abordar, responder a quem lhe escreve, fazer follow-up e fechar com clientes, por mensagem e por chamada. Para quem vende em Portugal ou no Brasil, ou vende no Brasil e quer chegar também a Portugal. Garantia de 7 dias.">
 <meta property="og:title" content="Do Contacto ao Fecho · Academia do Vendedor">
-<meta property="og:description" content="Pare de perder clientes. Aprenda a abordar, acompanhar e fechar, passo a passo, em 3 sessões individuais.">
+<meta property="og:description" content="Pare de perder clientes. Aprenda a abordar, acompanhar e fechar, passo a passo.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pt_PT">
 <meta property="og:url" content="https://academia-do-vendedor.contacto-academiadovendedor.workers.dev/">
@@ -21,11 +21,16 @@
 <script>
 // Altere aqui, num só sítio, o link de compra e o link do mini-guia.
 var CHECKOUT_URL = "https://buy.stripe.com/4gMfZ9fXbaF4fOw3Sh4ow00";
+// Oferta de 2027 (€197). Enquanto estiver vazio, o botão abre o WhatsApp e nunca o checkout de €147.
 var CHECKOUT_URL_197 = "";
 var MINIGUIA_URL = "https://pay.hotmart.com/T108348170S";
 // Número de WhatsApp para a candidatura à mentoria individual (só dígitos, com 351). Ex.: "351912345678"
 var WHATSAPP_NUMERO = "351936047257";
 document.documentElement.classList.add("js");
+// Até 31 de dezembro de 2026 mostra a oferta de €147 (class="v26"). Depois, a de €197 (class="v27").
+// Para ver já a versão de 2027: acrescentar ?ver=2027 ao endereço.
+var OFERTA_2026 = Date.now() < Date.UTC(2027,0,1) && !/[?&]ver=2027/.test(location.search);
+if (OFERTA_2026) document.documentElement.classList.add("y26");
 </script>
 <style>
 :root{color-scheme:dark;--bg:#0A1226;--fg:#EAF0FF;--mut:#A9B4D6;--card:#111B38;--line:#22305A;--navy:#0B1F4D;--acc:#19C3B1;--ph:#4A3B00;--phfg:#FFE9A8;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -195,6 +200,7 @@ html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 56px)}
 .nav .nav-cta{flex:none;margin-left:.5rem}
 @media(max-width:700px){.nav{padding-right:.6rem}.nav .nav-cta{padding:.5rem .8rem;font-size:.82rem}.nav-in{padding-left:.6rem;-webkit-mask-image:linear-gradient(90deg,#000 80%,transparent);mask-image:linear-gradient(90deg,#000 80%,transparent)}}
 [hidden]{display:none!important}
+html.y26 .v27,html:not(.y26) .v26{display:none!important}
 .price ul.ck{text-align:left;max-width:22rem;margin:1rem auto 1.2rem;color:#DCE4FA}
 .price ul.ck li{padding-top:.3rem;padding-bottom:.3rem}
 .price .pay{margin-top:1rem!important}
@@ -223,18 +229,19 @@ html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 56px)}
 
 <div class="b2b"><a id="b2b-bar" href="https://wa.me/351936047257?text=Ol%C3%A1%20Jo%C3%A3o%2C%20tenho%20uma%20equipa%20comercial%20e%20gostava%20de%20saber%20mais%20sobre%20a%20forma%C3%A7%C3%A3o%20presencial%20para%20equipas." target="_blank" rel="noopener"><strong>Gere uma equipa comercial?</strong> Formação presencial para equipas · <span class="go">Fale comigo →</span></a></div>
 <div class="prog" aria-hidden="true"></div>
-<nav class="nav" aria-label="Secções da página"><a class="nav-logo" href="#" aria-label="Academia do Vendedor, voltar ao topo"><img src="img/logo.png" alt="Academia do Vendedor" width="56" height="36"></a><div class="nav-in"><a href="#para-quem">Para quem é</a><a href="#problema">O problema</a><a href="#aulas">As sessões</a><a href="#conversas">Conversas</a><a href="#diferente">Porque é diferente</a><a href="#quem-sou-eu">Quem sou eu</a><a href="#recebe">O que recebe</a><a href="#preco">Preço</a><a href="#faq">Perguntas</a><a href="#duvidas">Dúvidas</a></div><a class="cta nav-cta" href="#preco">Quero começar</a></nav>
+<nav class="nav" aria-label="Secções da página"><a class="nav-logo" href="#" aria-label="Academia do Vendedor, voltar ao topo"><img src="img/logo.png" alt="Academia do Vendedor" width="56" height="36"></a><div class="nav-in"><a href="#para-quem">Para quem é</a><a href="#problema">O problema</a><a href="#aulas"><span class="v26">As sessões</span><span class="v27">As aulas</span></a><a href="#conversas">Conversas</a><a href="#diferente">Porque é diferente</a><a href="#quem-sou-eu">Quem sou eu</a><a href="#recebe">O que recebe</a><a href="#preco">Preço</a><a href="#faq">Perguntas</a><a href="#duvidas">Dúvidas</a></div><a class="cta nav-cta" href="#preco">Quero começar</a></nav>
 <header class="hero">
 <div class="w hero-grid">
 <div class="hero-txt">
 <h1>Pare de <span class="hl">perder clientes</span>. Aprenda a abordar, acompanhar e fechar, passo a passo, comigo.</h1>
-<p class="meta">Mentoria individual online · 3 sessões de 60 minutos · Para quem vende a clientes em Portugal ou no Brasil</p>
-<p>Em 3 sessões individuais comigo, online, aprende o método da Academia do Vendedor, do primeiro contacto ao fecho: abordar sem soar a mais um vendedor, responder a quem lhe escreve primeiro começando pelo contexto, fazer follow-up sem perseguir e descobrir a objeção real antes de pedir a decisão.</p>
+<p class="meta"><span class="v26">Mentoria individual online · 3 sessões de 60 minutos</span><span class="v27">3 aulas gravadas + 1 sessão individual de 60 minutos · Online</span> · Para quem vende a clientes em Portugal ou no Brasil</p>
+<p class="v26">Em 3 sessões individuais comigo, online, aprende o método da Academia do Vendedor, do primeiro contacto ao fecho: abordar sem soar a mais um vendedor, responder a quem lhe escreve primeiro começando pelo contexto, fazer follow-up sem perseguir e descobrir a objeção real antes de pedir a decisão.</p>
+<p class="v27">Nas 3 aulas aprende o método da Academia do Vendedor, do primeiro contacto ao fecho: abordar sem soar a mais um vendedor, responder a quem lhe escreve primeiro começando pelo contexto, fazer follow-up sem perseguir e descobrir a objeção real antes de pedir a decisão. Na sessão individual comigo, analisamos uma conversa sua, real, e corrigimos o passo onde ela parou.</p>
 <a class="cta" href="#preco">Quero começar</a>
-<p class="sub"><span data-p="hero">€147 até 31 de dezembro</span> · Garantia de 7 dias a contar da 1.ª sessão · <a href="#conversas" style="color:#fff">Veja conversas reais ↓</a></p>
+<p class="sub"><span class="v26">€147 até 31 de dezembro · Garantia de 7 dias a contar da 1.ª sessão</span><span class="v27">€197 · Garantia de 7 dias a contar da compra</span> · <a href="#conversas" style="color:#fff">Veja conversas reais ↓</a></p>
 </div>
 <figure class="hero-photo"><img src="img/joao.jpg" alt="João, o mentor da Academia do Vendedor" width="640" height="640" fetchpriority="high"></figure>
-<ul class="facts"><li><b>3</b>sessões individuais</li><li><b>60 min</b>cada sessão</li><li><b>7 dias</b>de garantia</li></ul>
+<ul class="facts"><li><b>3</b><span class="v26">sessões individuais</span><span class="v27">aulas gravadas</span></li><li><b>60 min</b><span class="v26">cada sessão</span><span class="v27">de sessão individual</span></li><li><b>7 dias</b>de garantia</li></ul>
 </div>
 </header>
 
@@ -263,20 +270,22 @@ html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 56px)}
 <div class="card"><h3>No follow-up</h3><p style="margin:0">Follow-up não é perseguição, é <strong>processo</strong>: perceber a dor real e ajudar o cliente a decidir, sem pressão e sem desaparecer.</p></div>
 <div class="card"><h3>No fecho</h3><p style="margin:0">O cliente começa por dar uma desculpa. O segredo é <strong>descobrir a objeção real</strong> e dar o passo que desata o nó e fecha a venda.</p></div>
 <p>Em Portugal há mais uma dificuldade: <strong>o tom, a formalidade e a forma de decidir</strong> dos clientes. Quem não os conhece pode nem chegar ao passo seguinte.</p>
-<p>Saber que vender é entender pessoas não chega. Nas 3 sessões aprende <strong>como</strong> se faz, para aplicar logo nas suas conversas.</p>
+<p>Saber que vender é entender pessoas não chega. <span class="v26">Nas 3 sessões</span><span class="v27">Nas 3 aulas</span> aprende <strong>como</strong> se faz, para aplicar logo nas suas conversas.</p>
 </div>
 </section>
 
 <section id="aulas">
 <div class="w">
-<h2>As 3 sessões</h2>
-<p>3 sessões individuais, online, de 60 minutos cada, uma por semana, com data combinada consigo. Cada sessão termina numa ação concreta para aplicar com os seus clientes.</p>
-<div class="card"><h3>Sessão 1: Mentalidade de Vendas</h3><p style="margin:0 0 .5rem">Esta sessão introduz a Mentalidade Blindada, o pilar da Academia: continuar, com método, quando os resultados demoram.</p><ul><li>O “não” não é rejeição, é informação.</li><li>Vender de cabeça fria, mesmo sob pressão.</li><li>A rotina de quem fecha vendas.</li><li>O que fazer numa semana sem resultados.</li><li>Separar o esforço do resultado.</li><li>Como recuperar de um mau dia.</li></ul></div>
-<div class="card"><h3>Sessão 2: Abordagem</h3><ul><li>Perceber o cliente antes de falar com ele.</li><li>Uma primeira abordagem que não soe a mais um vendedor.</li><li>Quando é o cliente a escrever primeiro: como responder para perceber o que procura, em vez de despejar informação.</li><li>Abordagem por mensagem e por chamada: os 4 perfis de cliente, como reconhecer cada um e adaptar a conversa.</li><li>Qualificar: perceber se resolver isto é mesmo prioridade para o cliente agora, antes de investir tempo na conversa.</li><li>Os erros que fazem o cliente deixar de responder.</li><li>Abordar clientes em Portugal, particulares ou empresas: como decidem, que tom usar, o nível de formalidade e como lidar com a desconfiança inicial.</li></ul></div>
-<div class="card"><h3>Sessão 3: Follow-up e Fecho por Passos</h3><ul><li>A cadência de follow-up: quando, quantas vezes e o que dizer.</li></ul>
+<h2><span class="v26">As 3 sessões</span><span class="v27">3 aulas e uma conversa sua</span></h2>
+<p class="v26">3 sessões individuais, online, de 60 minutos cada, uma por semana, com data combinada consigo. Cada sessão termina numa ação concreta para aplicar com os seus clientes.</p>
+<p class="v27">3 aulas gravadas, para ver ao seu ritmo, e 1 sessão individual comigo, online, de 60 minutos, com data combinada consigo. Cada aula termina numa ação concreta para aplicar com os seus clientes.</p>
+<div class="card"><h3><span class="v26">Sessão</span><span class="v27">Aula</span> 1: Mentalidade de Vendas</h3><p style="margin:0 0 .5rem"><span class="v26">Esta sessão</span><span class="v27">Esta aula</span> introduz a Mentalidade Blindada, o pilar da Academia: continuar, com método, quando os resultados demoram.</p><ul><li>O “não” não é rejeição, é informação.</li><li>Vender de cabeça fria, mesmo sob pressão.</li><li>A rotina de quem fecha vendas.</li><li>O que fazer numa semana sem resultados.</li><li>Separar o esforço do resultado.</li><li>Como recuperar de um mau dia.</li></ul></div>
+<div class="card"><h3><span class="v26">Sessão</span><span class="v27">Aula</span> 2: Abordagem</h3><ul><li>Perceber o cliente antes de falar com ele.</li><li>Uma primeira abordagem que não soe a mais um vendedor.</li><li>Quando é o cliente a escrever primeiro: como responder para perceber o que procura, em vez de despejar informação.</li><li>Abordagem por mensagem e por chamada: os 4 perfis de cliente, como reconhecer cada um e adaptar a conversa.</li><li>Qualificar: perceber se resolver isto é mesmo prioridade para o cliente agora, antes de investir tempo na conversa.</li><li>Os erros que fazem o cliente deixar de responder.</li><li>Abordar clientes em Portugal, particulares ou empresas: como decidem, que tom usar, o nível de formalidade e como lidar com a desconfiança inicial.</li></ul></div>
+<div class="card"><h3><span class="v26">Sessão</span><span class="v27">Aula</span> 3: Follow-up e Fecho por Passos</h3><ul><li>A cadência de follow-up: quando, quantas vezes e o que dizer.</li></ul>
 <p style="margin:1rem 0 0"><strong>Os 5 passos do fecho, cada um a acrescentar valor ao cliente:</strong></p>
 <ol class="steps"><li>Perceber a necessidade real: a dor aparente e a dor real, com as 4 perguntas de descoberta</li><li>Mostrar o custo de continuar como está, com os números do próprio cliente</li><li>Apresentar a solução ligada ao que ele disse</li><li>Tratar as objeções: descobrir a objeção real, isolar a objeção ao preço e responder a «preciso de pensar»</li><li>Pedir a decisão sem pressão, deixando o cliente dizer por ele o valor que vê</li></ol></div>
-<p>Aqui, a mentalidade não é motivação vazia: cada sessão termina numa ação concreta e mensurável.</p>
+<div class="card v27"><h3>Sessão individual: a sua conversa</h3><p style="margin:0 0 .5rem">60 minutos comigo, a analisar uma conversa de venda sua, real.</p><ul><li>Em que passo a conversa parou, e porquê.</li><li>O que o cliente mostrou e passou despercebido.</li><li>O que corrigir na próxima conversa, com uma ação concreta.</li></ul></div>
+<p>Aqui, a mentalidade não é motivação vazia: <span class="v26">cada sessão</span><span class="v27">cada aula</span> termina numa ação concreta e mensurável.</p>
 </div>
 </section>
 
@@ -306,7 +315,7 @@ html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 56px)}
 <figure><button type="button" data-i="14" aria-label="Ampliar: Conversa 3 · Clínica dentária, captura 1: Primeiro contacto com dados reais da clínica e um diagnóstico gratuito em anexo. A resposta: “qual seria o valor?”"><img src="prints/conversa-16.jpg" alt="Conversa 3 · Clínica dentária, captura 1: Primeiro contacto com dados reais da clínica e um diagnóstico gratuito em anexo. A resposta: “qual seria o valor?”" loading="lazy" width="720" height="1688"></button><figcaption><b>1. Abordagem a frio</b>Primeiro contacto com dados reais da clínica e um diagnóstico gratuito em anexo. A resposta: “qual seria o valor?”</figcaption></figure>
 <figure><button type="button" data-i="15" aria-label="Ampliar: Conversa 3 · Clínica dentária, captura 2: Transferência de 390 € recebida, 22 dias depois do primeiro contacto."><img src="prints/conversa-17.jpg" alt="Conversa 3 · Clínica dentária, captura 2: Transferência de 390 € recebida, 22 dias depois do primeiro contacto." loading="lazy" width="720" height="1688"></button><figcaption><b>2. Pagamento</b>Transferência de 390 € recebida, 22 dias depois do primeiro contacto.</figcaption></figure>
 </div></div>
-<div class="card" style="margin-top:1.5rem;border-left:4px solid var(--acc)"><h3>Estas capturas mostram o que eu disse. Não mostram porquê.</h3><p style="margin:0">Copiar uma mensagem não chega: a mesma frase que fecha uma venda pode fazer perder outra. Nas sessões aprende o que está por trás de cada mensagem: como ler o cliente, que pergunta usar em cada momento e como a adaptar à sua forma de vender.</p></div>
+<div class="card" style="margin-top:1.5rem;border-left:4px solid var(--acc)"><h3>Estas capturas mostram o que eu disse. Não mostram porquê.</h3><p style="margin:0">Copiar uma mensagem não chega: a mesma frase que fecha uma venda pode fazer perder outra. <span class="v26">Nas sessões</span><span class="v27">Nas aulas</span> aprende o que está por trás de cada mensagem: como ler o cliente, que pergunta usar em cada momento e como a adaptar à sua forma de vender.</p></div>
 <p class="note">Nomes, contactos, fotografias e dados de pagamento estão tapados para proteger os clientes.</p>
 </div>
 </section>
@@ -315,7 +324,8 @@ html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 56px)}
 <div class="w">
 <h2>Porque é diferente</h2>
 <div class="tiles">
-<div class="tile"><h3>Individual, de verdade</h3><p>As sessões são individuais: o ritmo, as perguntas e os exemplos são os seus, não os de uma turma de vinte pessoas.</p></div>
+<div class="tile v27"><h3>A sua conversa, não um exemplo</h3><p>Na sessão individual analisamos uma conversa que já teve com um cliente: em que passo parou, porquê e o que corrigir a seguir.</p></div>
+<div class="tile v26"><h3>Individual, de verdade</h3><p>As sessões são individuais: o ritmo, as perguntas e os exemplos são os seus, não os de uma turma de vinte pessoas.</p></div>
 <div class="tile"><h3>Adaptada a Portugal e ao Brasil</h3><p>Cada mercado decide de forma diferente: em Portugal, o tom formal e a cautela dos clientes, particulares e empresas; no Brasil, uma abordagem mais direta. Venda num mercado ou nos dois.</p></div>
 <div class="tile"><h3>Sem frases para decorar</h3><p>Vai aprender a ler o cliente e a escolher a pergunta certa em cada momento. As frases decoradas notam-se. O método não.</p></div>
 <div class="tile"><h3>Prova real</h3><p>Mais acima pode ver as minhas conversas, do primeiro “não” ao pagamento. É o mesmo método que ensino.</p></div>
@@ -343,24 +353,39 @@ html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 56px)}
 <section id="recebe">
 <div class="w">
 <h2>O que recebe</h2>
+<div class="v26">
 <ul class="ck">
 <li><strong>3 sessões individuais de 60 minutos</strong> comigo, online</li>
 <li><strong>Gravação de cada sessão</strong>, só para si, com acesso vitalício</li>
 <li><strong>Biblioteca de perguntas e follow-ups</strong>, para cada fase da venda</li>
 </ul>
 <div class="card"><h3>Bónus</h3><ul><li><strong>Pack de Objeções:</strong> as 20 objeções mais comuns e como responder a cada uma.</li><li><strong>Calendário de Follow-ups:</strong> para nunca mais perder um cliente por falta de seguimento.</li></ul></div>
-<a class="cta" href="#preco">Quero entrar na mentoria</a>
+</div>
+<ul class="ck v27">
+<li><strong>Aula 1: Mentalidade de Vendas</strong>, gravada</li>
+<li><strong>Aula 2: Abordagem</strong>, gravada</li>
+<li><strong>Aula 3: Follow-up e Fecho por Passos</strong>, gravada</li>
+<li><strong>1 sessão individual de 60 minutos</strong> comigo, online, a analisar uma conversa sua</li>
+</ul>
+<p class="v27">Já tem o Kit de Conversas? O valor do Kit é abatido, se entrar nos 30 dias a seguir à compra.</p>
+<a class="cta" href="#preco"><span class="v26">Quero entrar na mentoria</span><span class="v27">Quero começar</span></a>
 </div>
 </section>
 
 <section id="como-funciona">
 <div class="w">
 <h2>Como funciona</h2>
-<ol class="steps">
+<ol class="steps v26">
 <li><strong>Garante a sua inscrição</strong> em poucos minutos, com MB Way ou cartão.</li>
 <li><strong>Marcamos a 1.ª sessão</strong> logo a seguir à inscrição.</li>
 <li><strong>Fazemos 3 sessões de 60 minutos</strong>, uma por semana, com exemplos reais de vendas em Portugal.</li>
 <li><strong>Fica com as gravações e os materiais</strong> para rever sempre que precisar.</li>
+</ol>
+<ol class="steps v27">
+<li><strong>Garante a sua inscrição</strong> em poucos minutos.</li>
+<li><strong>Recebe o acesso às 3 aulas</strong>, na área de membros, para ver ao seu ritmo.</li>
+<li><strong>Escolhe uma conversa sua</strong>, com um cliente real, e combinamos a data da sessão.</li>
+<li><strong>Fazemos a sessão de 60 minutos</strong> e fica a saber o que corrigir na próxima conversa.</li>
 </ol>
 </div>
 </section>
@@ -369,19 +394,21 @@ html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 56px)}
 <div class="w">
 <h2>Preço e garantia</h2>
 <div class="price">
-<p data-p="label">Preço de lançamento</p>
-<b data-p="price">€147</b>
-<p><strong>Investimento único:</strong> 3 sessões individuais de 60 minutos, gravações, biblioteca de perguntas e follow-ups e 2 bónus.</p>
-<p data-p="sobe">Sobe para €197 a 1 de janeiro de 2027.<span id="faltam"></span></p>
-<a class="cta" href="#preco" id="checkout-preco" data-p="cta">Entrar por €147, com garantia</a>
-<p class="pay">Garantia de 7 dias a contar da 1.ª sessão<br>Pagamento seguro pela Stripe: MB Way ou cartão</p>
+<p><span class="v26">Preço de lançamento</span><span class="v27">Sistema + Análise</span></p>
+<b class="v26">€147</b><b class="v27">€197</b>
+<p><strong>Investimento único:</strong> <span class="v26">3 sessões individuais de 60 minutos, gravações, biblioteca de perguntas e follow-ups e 2 bónus.</span><span class="v27">3 aulas gravadas e 1 sessão individual de 60 minutos a analisar uma conversa sua.</span></p>
+<p class="v27">As 3 aulas ficam disponíveis em janeiro de 2027. A data confirma-se consigo antes de pagar.</p>
+<p class="v26">Sobe para €197 a 1 de janeiro de 2027.<span id="faltam"></span></p>
+<a class="cta" href="#preco" id="checkout-preco"><span class="v26">Entrar por €147, com garantia</span><span class="v27">Entrar por €197, com garantia</span></a>
+<p class="pay"><span class="v26">Garantia de 7 dias a contar da 1.ª sessão</span><span class="v27">Garantia de 7 dias a contar da compra</span><br><span class="pay-como">Pagamento seguro pela Stripe: MB Way ou cartão</span></p>
 </div>
-<h3>Garantia de 7 dias, a contar da 1.ª sessão</h3>
-<p>Faça a 1.ª sessão. Se não vir valor, basta contactar-me por e-mail, Instagram ou WhatsApp, nos 7 dias a contar da 1.ª sessão, e devolvo-lhe o valor investido. O risco é meu, não é seu.</p>
+<h3>Garantia de 7 dias, a contar <span class="v26">da 1.ª sessão</span><span class="v27">da compra</span></h3>
+<p class="v26">Faça a 1.ª sessão. Se não vir valor, basta contactar-me por e-mail, Instagram ou WhatsApp, nos 7 dias a contar da 1.ª sessão, e devolvo-lhe o valor investido. O risco é meu, não é seu.</p>
+<p class="v27">Se não vir valor, basta contactar-me por e-mail, Instagram ou WhatsApp, nos 7 dias a contar da compra, e devolvo-lhe o valor investido. O risco é meu, não é seu.</p>
 <div class="card mg-card mg-hook" id="mini-guia" hidden>
 <p class="eyebrow">Ainda não tem a certeza?</p>
 <h3>Comece pelo mini-guia “5 Mensagens de Abordagem”</h3>
-<p>Guia prático em PDF (11 páginas), para quem vende em Portugal, por <strong><span data-p="mg">€9,90</span></strong>. São 5 mensagens-modelo, com a lógica por trás de cada uma, para adaptar à sua forma de vender:</p>
+<p>Guia prático em PDF (11 páginas), para quem vende em Portugal, por <strong><span class="v26">€9,90</span><span class="v27">€12,90</span></strong>. São 5 mensagens-modelo, com a lógica por trás de cada uma, para adaptar à sua forma de vender:</p>
 <ul class="ck">
 <li>abordar com contexto, e não como mais um vendedor;</li>
 <li>responder a “quanto custa?” começando pelo contexto;</li>
@@ -389,8 +416,8 @@ html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 56px)}
 <li>marcar a conversa de diagnóstico;</li>
 <li>reativar quem deixou de responder.</li>
 </ul>
-<a class="cta cta-alt mg-buy" href="#">Quero o mini-guia · <span data-p="mg">€9,90</span></a>
-<p class="note">Pagamento seguro pela Hotmart. Recebe o guia por e-mail logo a seguir à compra. O mini-guia dá-lhe o ponto de partida; a mentoria individual leva-o do contacto ao fecho.</p>
+<a class="cta cta-alt mg-buy" href="#">Quero o mini-guia · <span class="v26">€9,90</span><span class="v27">€12,90</span></a>
+<p class="note">Pagamento seguro pela Hotmart. Recebe o guia por e-mail logo a seguir à compra. O mini-guia dá-lhe o ponto de partida; <span class="v26">a mentoria individual leva-o</span><span class="v27">com as aulas, vai</span> do contacto ao fecho.</p>
 </div>
 <p style="margin-top:1.5rem">Ainda tem dúvidas? <a href="#duvidas">Deixe o seu contacto</a><span class="wa-hook" hidden> ou <a id="wa-direto" href="#" target="_blank" rel="noopener">fale comigo no WhatsApp</a></span>.</p>
 </div>
@@ -399,32 +426,45 @@ html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 56px)}
 <section id="faq">
 <div class="w">
 <h2>Perguntas frequentes</h2>
-<details><summary>Estou a começar nas vendas. Isto é para mim?</summary><p>Sim. Como as sessões são individuais, partimos do ponto onde está: serve tanto para quem está a começar como para quem já vende e quer mais resultados.</p></details>
-<details><summary>Quanto tempo preciso por semana?</summary><p>Uma sessão de 60 minutos por semana e a ação concreta com que cada sessão termina, para aplicar nas suas conversas reais.</p></details>
-<details><summary>Quando começa?</summary><p>Logo a seguir à inscrição, combinamos consigo a data da 1.ª sessão. As seguintes ficam uma por semana.</p></details>
-<details><summary>Como são as sessões?</summary><p>São individuais, por videochamada: só nós os dois. 60 minutos cada, uma por semana. Em cada sessão aprende um passo do método, com exemplos reais, e sai com uma ação concreta para aplicar.</p></details>
-<details><summary>E se não puder no dia marcado?</summary><p>Remarcamos. Basta avisar com 24 horas de antecedência.</p></details>
-<details><summary>Vim do Brasil. Isto serve para mim?</summary><p>Sim. A mentoria é para quem vende em Portugal ou no Brasil, venha de onde vier. Se acabou de chegar a Portugal, a Sessão 2 ajuda a perceber o tom, a formalidade e a desconfiança inicial dos clientes em Portugal, particulares e empresas.</p></details>
-<details><summary>Vivo fora de Portugal. A mentoria serve-me?</summary><p>Sim. As sessões são online e pode fazê-las de qualquer país, com clientes em Portugal ou no Brasil.</p></details>
-<details><summary>Vendo só para clientes no Brasil. Serve para mim?</summary><p>Sim. O método é o mesmo, e as sessões adaptam-se ao seu tipo de cliente. Se quiser chegar também a clientes em Portugal, trabalhamos isso consigo.</p></details>
-<details><summary>Isto serve para a minha área de vendas?</summary><p>O método é o mesmo por mensagem, por chamada ou presencialmente. Nas sessões, o foco é a mensagem e a chamada, sobretudo as abordagens: tanto quando o cliente lhe escreve primeiro como quando é a pessoa que vende a fazer o primeiro contacto.</p></details>
-<details><summary>As sessões são gravadas?</summary><p>Sim, para que as possa rever sempre que quiser. A gravação é só para si e não é partilhada com ninguém.</p></details>
-<details><summary>Recebo um certificado?</summary><p>Não. Esta não é uma formação certificada: é uma mentoria prática e individual, para vender melhor.</p></details>
-<details><summary>Há garantia de resultados?</summary><p>Não. Ninguém honesto pode garantir resultados em vendas. Garanto o método, o meu acompanhamento e o reembolso, se a 1.ª sessão não lhe trouxer valor.</p></details>
-<details><summary>E depois das 3 sessões?</summary><p>Pode continuar comigo no Acompanhamento 1:1, durante 3 meses, a aplicar o método às suas conversas reais. Falamos disso no fim da 3.ª sessão, sem compromisso.</p></details>
-<details class="mg-hook" hidden><summary>O que é o mini-guia “5 Mensagens de Abordagem”?</summary><p>É um guia prático em PDF, de 11 páginas, com 5 mensagens-modelo e a lógica por trás de cada uma: abordar com contexto, responder a “quanto custa?”, pedir que o apresentem, marcar a conversa de diagnóstico e reativar quem deixou de responder. Recebe-o por e-mail logo a seguir à compra. Não substitui a mentoria: dá-lhe o ponto de partida, e a mentoria individual leva-o do contacto ao fecho. <a href="#mini-guia">Ver o mini-guia</a>.</p></details>
-<details><summary>Como faço a inscrição?</summary><p>Escolha a forma mais cómoda: MB Way ou cartão de débito ou de crédito. Logo a seguir, combinamos consigo a data da 1.ª sessão.</p></details>
+<details class="v26"><summary>Estou a começar nas vendas. Isto é para mim?</summary><p>Sim. Como as sessões são individuais, partimos do ponto onde está: serve tanto para quem está a começar como para quem já vende e quer mais resultados.</p></details>
+<details class="v27"><summary>Estou a começar nas vendas. Isto é para mim?</summary><p>Sim. As aulas partem do primeiro contacto e vão até ao fecho. A sessão individual parte do ponto onde está: serve tanto para quem está a começar como para quem já vende e quer mais resultados.</p></details>
+<details class="v26"><summary>Quanto tempo preciso por semana?</summary><p>Uma sessão de 60 minutos por semana e a ação concreta com que cada sessão termina, para aplicar nas suas conversas reais.</p></details>
+<details class="v27"><summary>Quanto tempo preciso?</summary><p>Vê as 3 aulas ao seu ritmo e aplica a ação concreta com que cada uma termina. A sessão individual dura 60 minutos.</p></details>
+<details class="v26"><summary>Quando começa?</summary><p>Logo a seguir à inscrição, combinamos consigo a data da 1.ª sessão. As seguintes ficam uma por semana.</p></details>
+<details class="v27"><summary>Quando começa?</summary><p>As 3 aulas ficam disponíveis em janeiro de 2027. A data confirma-se consigo antes de pagar. A sessão individual marca-se depois, na data que combinarmos.</p></details>
+<details class="v26"><summary>Como são as sessões?</summary><p>São individuais, por videochamada: só nós os dois. 60 minutos cada, uma por semana. Em cada sessão aprende um passo do método, com exemplos reais, e sai com uma ação concreta para aplicar.</p></details>
+<details class="v27"><summary>Como é a sessão individual?</summary><p>É por videochamada: só nós os dois, durante 60 minutos. Traz uma conversa de venda sua, real, e vemos em que passo parou, porquê e o que corrigir na próxima.</p></details>
+<details class="v26"><summary>E se não puder no dia marcado?</summary><p>Remarcamos. Basta avisar com 24 horas de antecedência.</p></details>
+<details class="v27"><summary>E se não puder no dia marcado para a sessão?</summary><p>Remarcamos. Basta avisar com 24 horas de antecedência.</p></details>
+<details class="v26"><summary>Vim do Brasil. Isto serve para mim?</summary><p>Sim. A mentoria é para quem vende em Portugal ou no Brasil, venha de onde vier. Se acabou de chegar a Portugal, a Sessão 2 ajuda a perceber o tom, a formalidade e a desconfiança inicial dos clientes em Portugal, particulares e empresas.</p></details>
+<details class="v27"><summary>Vim do Brasil. Isto serve para mim?</summary><p>Sim. É para quem vende em Portugal ou no Brasil, venha de onde vier. Se acabou de chegar a Portugal, a Aula 2 ajuda a perceber o tom, a formalidade e a desconfiança inicial dos clientes em Portugal, particulares e empresas.</p></details>
+<details class="v26"><summary>Vivo fora de Portugal. A mentoria serve-me?</summary><p>Sim. As sessões são online e pode fazê-las de qualquer país, com clientes em Portugal ou no Brasil.</p></details>
+<details class="v27"><summary>Vivo fora de Portugal. Isto serve-me?</summary><p>Sim. As aulas e a sessão são online e pode fazê-las de qualquer país, com clientes em Portugal ou no Brasil.</p></details>
+<details class="v26"><summary>Vendo só para clientes no Brasil. Serve para mim?</summary><p>Sim. O método é o mesmo, e as sessões adaptam-se ao seu tipo de cliente. Se quiser chegar também a clientes em Portugal, trabalhamos isso consigo.</p></details>
+<details class="v27"><summary>Vendo só para clientes no Brasil. Serve para mim?</summary><p>Sim. O método é o mesmo, e na sessão individual trabalhamos uma conversa sua, com o seu tipo de cliente.</p></details>
+<details class="v26"><summary>Isto serve para a minha área de vendas?</summary><p>O método é o mesmo por mensagem, por chamada ou presencialmente. Nas sessões, o foco é a mensagem e a chamada, sobretudo as abordagens: tanto quando o cliente lhe escreve primeiro como quando é a pessoa que vende a fazer o primeiro contacto.</p></details>
+<details class="v27"><summary>Isto serve para a minha área de vendas?</summary><p>O método é o mesmo por mensagem, por chamada ou presencialmente. O foco é a mensagem e a chamada, sobretudo as abordagens: tanto quando o cliente lhe escreve primeiro como quando é a pessoa que vende a fazer o primeiro contacto.</p></details>
+<details class="v26"><summary>As sessões são gravadas?</summary><p>Sim, para que as possa rever sempre que quiser. A gravação é só para si e não é partilhada com ninguém.</p></details>
+<details class="v26"><summary>Recebo um certificado?</summary><p>Não. Esta não é uma formação certificada: é uma mentoria prática e individual, para vender melhor.</p></details>
+<details class="v27"><summary>Recebo um certificado?</summary><p>Não. Esta não é uma formação certificada: é um método prático, com uma conversa sua analisada, para vender melhor.</p></details>
+<details class="v26"><summary>Há garantia de resultados?</summary><p>Não. Ninguém honesto pode garantir resultados em vendas. Garanto o método, o meu acompanhamento e o reembolso, se a 1.ª sessão não lhe trouxer valor.</p></details>
+<details class="v27"><summary>Há garantia de resultados?</summary><p>Não. Ninguém honesto pode garantir resultados em vendas. Garanto o método, a análise da sua conversa e o reembolso nos 7 dias a contar da compra, se não vir valor.</p></details>
+<details class="v26"><summary>E depois das 3 sessões?</summary><p>Pode continuar comigo no Acompanhamento 1:1, durante 3 meses, a aplicar o método às suas conversas reais. Falamos disso no fim da 3.ª sessão, sem compromisso.</p></details>
+<details class="v27"><summary>E depois da sessão?</summary><p>Pode continuar comigo no Acompanhamento 1:1, durante 3 meses, a aplicar o método às suas conversas reais. Falamos disso no fim da sessão, sem compromisso.</p></details>
+<details class="mg-hook" hidden><summary>O que é o mini-guia “5 Mensagens de Abordagem”?</summary><p>É um guia prático em PDF, de 11 páginas, com 5 mensagens-modelo e a lógica por trás de cada uma: abordar com contexto, responder a “quanto custa?”, pedir que o apresentem, marcar a conversa de diagnóstico e reativar quem deixou de responder. Recebe-o por e-mail logo a seguir à compra. <span class="v26">Não substitui a mentoria: dá-lhe o ponto de partida, e a mentoria individual leva-o do contacto ao fecho.</span><span class="v27">Dá-lhe o ponto de partida; com as aulas, vai do contacto ao fecho.</span> <a href="#mini-guia">Ver o mini-guia</a>.</p></details>
+<details class="v26"><summary>Como faço a inscrição?</summary><p>Escolha a forma mais cómoda: MB Way ou cartão de débito ou de crédito. Logo a seguir, combinamos consigo a data da 1.ª sessão.</p></details>
+<details class="v27"><summary>Como faço a inscrição?</summary><p>Carregue no botão de inscrição, na secção do preço. Se tiver alguma dúvida antes de pagar, fale comigo no WhatsApp.</p></details>
 </div>
 </section>
 
 <section id="duvidas">
 <div class="w">
 <h2>Ainda tem dúvidas?</h2>
-<p>Deixe o seu contacto e eu falo consigo pelo WhatsApp, sem compromisso. Seja sobre as 3 sessões do Contacto ao Fecho ou sobre o Acompanhamento 1:1.</p>
+<p>Deixe o seu contacto e eu falo consigo pelo WhatsApp, sem compromisso. Seja sobre <span class="v26">as 3 sessões do Contacto ao Fecho</span><span class="v27">o Sistema + Análise</span> ou sobre o Acompanhamento 1:1.</p>
 <form class="lead card" novalidate>
 <label>Nome<input name="nome" autocomplete="name" required></label>
 <label>Telemóvel ou e-mail<input name="contacto" autocomplete="tel" required></label>
-<label>Tenho interesse em<select name="interesse"><option>Do Contacto ao Fecho (3 sessões)</option><option>Candidatura ao Acompanhamento 1:1</option><option>Mais informações</option></select></label>
+<label>Tenho interesse em<select name="interesse"><option id="op-oferta">Do Contacto ao Fecho (3 sessões)</option><option>Candidatura ao Acompanhamento 1:1</option><option>Mais informações</option></select></label>
 <label>A sua dúvida (opcional)<textarea name="duvida" rows="3"></textarea></label>
 <button type="submit" class="cta">Quero falar consigo</button>
 <p class="lead-msg" role="status"></p>
@@ -435,12 +475,12 @@ html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 56px)}
 <section id="comprar" class="final">
 <div class="w">
 <h2>Já sabe o que está a travar as suas vendas.</h2>
-<p>Tem solução, e é isso que vai começar a aprender, passo a passo, em 3 sessões individuais comigo.</p>
-<p><strong><span data-p="final">€147 até ao fim de 2026. Depois, €197.</span><br>Garantia de 7 dias a contar da 1.ª sessão.</strong></p>
+<p>Tem solução, e é isso que vai começar a aprender, passo a passo, <span class="v26">em 3 sessões individuais comigo.</span><span class="v27">em 3 aulas e numa sessão individual comigo.</span></p>
+<p><strong><span class="v26">€147 até ao fim de 2026. Depois, €197.</span><span class="v27">€197, investimento único.</span><br>Garantia de 7 dias a contar <span class="v26">da 1.ª sessão</span><span class="v27">da compra</span>.</strong></p>
 <a class="cta" href="#comprar" id="checkout">Quero começar</a>
-<p class="pay">Pagamento seguro pela Stripe: MB Way ou cartão</p>
+<p class="pay"><span class="pay-como">Pagamento seguro pela Stripe: MB Way ou cartão</span></p>
 <p class="sub mg-q mg-hook" hidden>Ainda não tem a certeza?</p>
-<a class="cta cta-ghost mg-buy mg-hook" href="#" hidden>Comece pelo mini-guia · <span data-p="mg">€9,90</span></a>
+<a class="cta cta-ghost mg-buy mg-hook" href="#" hidden>Comece pelo mini-guia · <span class="v26">€9,90</span><span class="v27">€12,90</span></a>
 <p class="ps">P.S. Se ainda não decidiu, pense nisto: quantos clientes deixaram de lhe responder só este mês? A garantia existe para que o risco de experimentar seja meu.</p>
 </div>
 </section>
@@ -449,7 +489,8 @@ html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 56px)}
 
 
 <script>
-["checkout","checkout-preco"].forEach(function(id){ var ck=document.getElementById(id); if(ck){ ck.href = (new Date()>=new Date(2027,0,1) && CHECKOUT_URL_197) ? CHECKOUT_URL_197 : CHECKOUT_URL; } });
+["checkout","checkout-preco"].forEach(function(id){ var ck=document.getElementById(id); if(ck){ ck.href = OFERTA_2026 ? CHECKOUT_URL : (CHECKOUT_URL_197 || "https://wa.me/"+WHATSAPP_NUMERO+"?text="+encodeURIComponent("Olá João, quero entrar no Sistema + Análise (€197).")); } });
+if(!OFERTA_2026){ var op=document.getElementById("op-oferta"); if(op) op.textContent="Sistema + Análise (3 aulas + 1 sessão)"; if(!CHECKOUT_URL_197) [].forEach.call(document.querySelectorAll(".pay-como"),function(e){e.textContent="Inscrição pelo WhatsApp: confirmo consigo a data das aulas e envio o link de pagamento";}); }
 (function(){var d=document.querySelector("dialog.lb");if(!d||!d.showModal)return;var bs=[].slice.call(document.querySelectorAll(".prints button")),c=0,im=d.querySelector("img"),tx=d.querySelector("p");
 function sh(i){c=(i+bs.length)%bs.length;var s=bs[c].querySelector("img");im.src=s.src;im.alt=s.alt;var f=bs[c].parentNode.querySelector("figcaption");tx.textContent=(c+1)+" / "+bs.length+" · "+f.querySelector("b").textContent+": "+f.lastChild.textContent;}
 bs.forEach(function(b,i){b.addEventListener("click",function(){sh(i);d.showModal();});});
@@ -462,11 +503,9 @@ if(!n||!c){m.textContent="Preencha o nome e o telemóvel ou e-mail.";return;}
 var t="Olá João, sou "+n+". Tenho interesse em: "+f.interesse.value+". O meu contacto: "+c+(f.duvida.value.trim()?". A minha dúvida: "+f.duvida.value.trim():"");
 if(WHATSAPP_NUMERO){window.open("https://wa.me/"+WHATSAPP_NUMERO+"?text="+encodeURIComponent(t),"_blank");m.textContent="Obrigado, "+n+". Vai abrir o WhatsApp com a sua mensagem pronta a enviar.";}
 else{m.textContent="[FALTA LIGAR O FORMULÁRIO: número de WhatsApp em WHATSAPP_NUMERO]";}});})();
-(function(){if(new Date()<new Date(2027,0,1))return;function s(k,t){[].forEach.call(document.querySelectorAll('[data-p="'+k+'"]'),function(e){e.textContent=t;});}
-s("label","Preço");s("price","€197");s("hero","€197");s("mg","€12,90");s("cta","Entrar por €197, com garantia");s("final","€197, investimento único.");var sb=document.querySelector('[data-p="sobe"]');if(sb)sb.hidden=true;})();
 (function(){var el=document.getElementById("faltam");if(!el)return;var d=Math.ceil((new Date(2027,0,1)-new Date())/864e5);if(d>0)el.textContent=d===1?"Falta 1 dia.":"Faltam "+d+" dias.";})();
 if (MINIGUIA_URL) { [].forEach.call(document.querySelectorAll(".mg-buy"),function(a){a.href=MINIGUIA_URL;a.target="_blank";a.rel="noopener";}); [].forEach.call(document.querySelectorAll(".mg-hook"),function(e){e.hidden=false;}); }
-if (WHATSAPP_NUMERO) { var wa=document.getElementById("wa-direto"); if (wa) { wa.href="https://wa.me/"+WHATSAPP_NUMERO+"?text="+encodeURIComponent("Olá João, tenho uma dúvida sobre a mentoria Do Contacto ao Fecho."); [].forEach.call(document.querySelectorAll(".wa-hook"),function(e){e.hidden=false;}); } }
+if (WHATSAPP_NUMERO) { var wa=document.getElementById("wa-direto"); if (wa) { wa.href="https://wa.me/"+WHATSAPP_NUMERO+"?text="+encodeURIComponent(OFERTA_2026?"Olá João, tenho uma dúvida sobre a mentoria Do Contacto ao Fecho.":"Olá João, tenho uma dúvida sobre o Sistema + Análise."); [].forEach.call(document.querySelectorAll(".wa-hook"),function(e){e.hidden=false;}); } }
 (function(){
 try{
 var h=document.querySelector(".hero h1"),i=0;
@@ -481,7 +520,7 @@ document.querySelectorAll(".rv,.steps").forEach(function(e){io.observe(e);});
 var rm=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 function cu(el){var m=el.textContent.match(/^(\D*)(\d+)(.*)$/);if(!m||rm)return;var to=+m[2],t0=null;function st(t){if(!t0)t0=t;var p=Math.min((t-t0)/1200,1),v=Math.round(to*(1-Math.pow(1-p,3)));el.textContent=m[1]+v+m[3];if(p<1)requestAnimationFrame(st);}requestAnimationFrame(st);}
 document.querySelectorAll(".facts b").forEach(cu);
-var pb=document.querySelector(".price b");
+var pb=document.querySelector(OFERTA_2026?".price b.v26":".price b.v27");
 new IntersectionObserver(function(es,o){if(es[0].isIntersecting){cu(pb);o.disconnect();}},{threshold:.6}).observe(pb);
 var pr=document.querySelector(".prog"),tk=false;
 function up(){var h=document.documentElement.scrollHeight-innerHeight;pr.style.transform="scaleX("+(h>0?Math.min(scrollY/h,1):0)+")";tk=false;}
