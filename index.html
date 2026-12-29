@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Do Contacto ao Fecho | Academia do Vendedor</title>
-<meta name="description" content="Aprenda a abordar, responder a quem lhe escreve, fazer follow-up e fechar com clientes, por mensagem e por chamada. Para quem vende em Portugal ou no Brasil, ou vende no Brasil e quer chegar também a Portugal. Garantia de 7 dias.">
-<meta property="og:title" content="Do Contacto ao Fecho · Academia do Vendedor">
-<meta property="og:description" content="Pare de perder clientes. Aprenda a abordar, acompanhar e fechar, passo a passo.">
+<title>Academia do Vendedor | Vendas com método, para quem vende sozinho e para empresas</title>
+<meta name="description" content="Kit de Conversas, Aulas + Análise e Acompanhamento 1:1 para quem vende individualmente. CRM, automação com IA e SDRs e closers com mentalidade de vendas para empresas. Em Portugal e no Brasil.">
+<meta property="og:title" content="O que faria crescer mais as suas vendas?">
+<meta property="og:description" content="Diga qual é a sua prioridade e veja a solução indicada, para quem vende sozinho e para empresas.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pt_PT">
 <meta property="og:url" content="https://academia-do-vendedor.contacto-academiadovendedor.workers.dev/">
@@ -19,18 +19,14 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
 <script>
-// Altere aqui, num só sítio, o link de compra e o link do mini-guia.
-var CHECKOUT_URL = "https://buy.stripe.com/4gMfZ9fXbaF4fOw3Sh4ow00";
-// Oferta de 2027 (€197). Enquanto estiver vazio, o botão abre o WhatsApp e nunca o checkout de €147.
-var CHECKOUT_URL_197 = "";
-var MINIGUIA_URL = "https://pay.hotmart.com/T108348170S";
+// Links de compra. Enquanto estiverem vazios, o botão abre o WhatsApp.
+var LINK_KIT = "";
+var LINK_AULAS_197 = "";
+
+var CHECKOUT_147 = "https://buy.stripe.com/4gMfZ9fXbaF4fOw3Sh4ow00"; // só até 31 de dezembro de 2026
 // Número de WhatsApp para a candidatura à mentoria individual (só dígitos, com 351). Ex.: "351912345678"
 var WHATSAPP_NUMERO = "351936047257";
 document.documentElement.classList.add("js");
-// Até 31 de dezembro de 2026 mostra a oferta de €147 (class="v26"). Depois, a de €197 (class="v27").
-// Para ver já a versão de 2027: acrescentar ?ver=2027 ao endereço.
-var OFERTA_2026 = Date.now() < Date.UTC(2027,0,1) && !/[?&]ver=2027/.test(location.search);
-if (OFERTA_2026) document.documentElement.classList.add("y26");
 </script>
 <style>
 :root{color-scheme:dark;--bg:#0A1226;--fg:#EAF0FF;--mut:#A9B4D6;--card:#111B38;--line:#22305A;--navy:#0B1F4D;--acc:#19C3B1;--ph:#4A3B00;--phfg:#FFE9A8;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -145,7 +141,7 @@ h2::after{content:"";display:block;width:48px;height:4px;border-radius:2px;backg
 .js .steps li{opacity:0;transform:translateX(-10px);transition:opacity .5s,transform .5s;transition-delay:calc(var(--d,0)*180ms + 200ms)}
 .js .steps.in li{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){.js .wd,.js .rv,.js .steps li{opacity:1!important;transform:none!important;animation:none!important;transition:none!important}.steps::before{transform:none!important;transition:none!important}.bar{transform:none!important}}
-.hero{position:relative;overflow:hidden}
+.hero{position:relative;overflow:hidden;overflow:clip}
 .hero .w{position:relative;z-index:1}
 .hero::before,.hero::after{content:"";position:absolute;border-radius:50%;filter:blur(64px);pointer-events:none}
 .hero::before{width:380px;height:380px;background:#19C3B1;opacity:.28;top:-140px;right:-90px;animation:fl1 14s ease-in-out infinite alternate}
@@ -200,7 +196,6 @@ html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 56px)}
 .nav .nav-cta{flex:none;margin-left:.5rem}
 @media(max-width:700px){.nav{padding-right:.6rem}.nav .nav-cta{padding:.5rem .8rem;font-size:.82rem}.nav-in{padding-left:.6rem;-webkit-mask-image:linear-gradient(90deg,#000 80%,transparent);mask-image:linear-gradient(90deg,#000 80%,transparent)}}
 [hidden]{display:none!important}
-html.y26 .v27,html:not(.y26) .v26{display:none!important}
 .price ul.ck{text-align:left;max-width:22rem;margin:1rem auto 1.2rem;color:#DCE4FA}
 .price ul.ck li{padding-top:.3rem;padding-bottom:.3rem}
 .price .pay{margin-top:1rem!important}
@@ -222,266 +217,187 @@ html.y26 .v27,html:not(.y26) .v26{display:none!important}
 .hero-photo img{display:block;width:100%;height:auto;max-width:260px;aspect-ratio:1/1;object-fit:cover;border-radius:20px;box-shadow:0 18px 40px rgba(0,0,0,.35)}
 @media(min-width:861px){.hero .hero-grid{max-width:1000px;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);grid-template-areas:"txt photo" "facts photo";column-gap:3rem;align-items:center}.hero-txt{grid-area:txt}.hero-photo{grid-area:photo;margin:0}.hero-photo img{max-width:none}.hero .facts{grid-area:facts}}
 @media(max-width:700px){.nav-logo{margin-left:.6rem;padding:.2rem .4rem}.nav-logo img{height:22px}}
+.sg{display:grid;grid-template-columns:minmax(0,1fr);gap:1.4rem;align-items:start}
+@media(min-width:861px){.sol,#res .w{max-width:900px}.sg{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:1.6rem 2rem}}
+fieldset{border:0;padding:0;margin:0;min-width:0}
+legend{font:700 1.12rem Sora,system-ui,sans-serif;padding:0;margin-bottom:.7rem;color:#fff}
+.ops{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem}
+@media(max-width:620px){.ops{grid-template-columns:minmax(0,1fr)}}
+.opt{display:block;width:100%;min-height:52px;text-align:left;background:var(--bg);color:var(--fg);border:1.5px solid #2B3B6B;border-radius:12px;padding:.75rem 1rem;cursor:pointer;transition:border-color .15s,background .15s;font:500 1rem/1.4 Manrope,system-ui,sans-serif}
+.opt:hover{border-color:var(--acc)}
+.opt:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.opt[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#06214A;font-weight:700}
+#dif{margin-top:1.6rem}
+#res{border:0;scroll-margin-top:0}
+#res .pri{color:var(--mut);margin-bottom:.5rem}
+#res .ins{font:600 clamp(1.12rem,3.2vw,1.35rem)/1.45 Sora,system-ui,sans-serif;margin-bottom:2rem}
+.sg dl{margin:0}.sg dt{font-weight:700}.sg dd{margin:0 0 .8rem;color:#C9D3EE}
+.val{background:var(--navy);border-radius:14px;padding:1.4rem}
+.val b{display:block;font:800 1.9rem/1.15 Sora,system-ui,sans-serif;margin-bottom:.4rem}.val b.t{font-size:1.2rem}
+.val p{color:#DCE4FA;font-size:.98rem}
+.val .cta{display:block;text-align:center;font-size:1rem;padding:.95rem 1rem}
+.mail{display:block;text-align:center;color:var(--fg);margin:.9rem -.7rem 0;font-size:.82rem}
+.cmp{grid-column:1/-1}.cmp h3{font-size:1.08rem;margin-bottom:.2rem}
+.cmp table{width:100%;border-collapse:collapse;font-size:.97rem;line-height:1.45;table-layout:fixed}
+.cmp th{text-align:left;font-weight:700;padding:.6rem .8rem .6rem 0;color:var(--mut)}
+.cmp td{border-top:1px solid #2B3B6B;padding:.7rem .8rem .7rem 0;vertical-align:top;color:var(--mut)}
+.cmp th:last-child,.cmp td:last-child{color:var(--fg);padding-left:.8rem;padding-right:0}
+#res .alt{margin:1.8rem 0 0;padding-top:1rem;border-top:1px solid #2B3B6B}
+#res .alt a,#res .lig a{color:var(--acc);font-weight:700}
+#res .lig h3{font-size:1.08rem;margin:1.8rem 0 .6rem}#res .lig p{margin:0;padding:.8rem 0;border-top:1px solid #2B3B6B;color:#C9D3EE}
+.sol .g{font-size:1.05rem;color:var(--mut);margin:2.2rem 0 .7rem}
+.sol details{border-bottom:0;border-top:1px solid #2B3B6B;scroll-margin-top:0}.sol details:last-child{border-bottom:1px solid #2B3B6B}
+.sol summary{align-items:center}.sol summary strong{display:block;margin-bottom:.15rem}
+.sol summary span span{font:400 .98rem/1.5 Manrope,system-ui,sans-serif;color:#C9D3EE}
+.sol details p{margin:0 0 1em;color:#DCE4FA}.sol details .sg{padding:1rem 0 1rem}
+.pec{list-style:none;padding:0;margin:0 0 1.6rem;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.8rem}
+.pec li{background:var(--navy);border-radius:12px;padding:1rem 1.1rem}.pec b{display:block;font:700 1.05rem Sora,system-ui,sans-serif;margin-bottom:.25rem}.pec span{color:#DCE4FA;font-size:.96rem;line-height:1.5;display:block}
+@media(max-width:700px){.pec{grid-template-columns:minmax(0,1fr)}}
+@media(min-width:861px){.hero .hero-grid{align-items:start!important}.hero-photo img{max-width:320px!important;margin-left:auto}}
+@media(max-width:860px){.hero-photo img{max-width:200px}}
+.tri{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;margin:1.4rem 0}.tri .card,.tri .tile{margin:0}
+@media(max-width:760px){.tri{grid-template-columns:minmax(0,1fr)}}
+@media(min-width:861px){#problema .w,#conversas .w,#diferente .w{max-width:900px}.caso{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:2.5rem;align-items:center}}
+.caso .prints{margin-top:1.4rem;padding-bottom:.4rem}
+.aul details{border-top:1px solid #2B3B6B;border-bottom:0;padding:0}.aul details:last-child{border-bottom:1px solid #2B3B6B}.aul summary{font-size:1rem;padding:.8rem 0;display:flex}.aul ul{margin:0 0 1rem;padding-left:1.2rem;color:#C9D3EE}
+.hero h1{font-size:clamp(1.95rem,6vw,3rem)}
+
+.hero .hero-grid{display:grid!important;grid-template-columns:minmax(0,1fr);grid-template-areas:"txt" "quiz" "sub"!important;gap:1.4rem}
+.hero-txt{grid-area:txt}.quiz{grid-area:quiz}.hero-grid>.sub{grid-area:sub;margin:0}.hero-txt p{margin-bottom:0}
+@media(max-width:860px){.hero-photo{display:none}}
+@media(min-width:861px){.hero .hero-grid{max-width:1000px;grid-template-columns:minmax(0,1fr) 250px!important;grid-template-areas:"txt foto" "quiz quiz" "sub sub"!important;gap:1.8rem 3rem;align-items:center!important}.hero-photo{grid-area:foto!important}.hero-photo img{max-width:250px!important}}
+.quiz{background:#0A1530;border:2px solid var(--acc);border-radius:20px;padding:1.5rem;box-shadow:0 0 0 5px rgba(25,195,177,.12),0 0 46px rgba(25,195,177,.34);animation:brilho 2.4s ease-in-out infinite alternate}
+.quiz.ok{animation:none}#dif{scroll-margin:90px 0 24px}
+@media(max-width:480px){.quiz{padding:1.15rem 1rem 1.3rem}}
+@keyframes brilho{from{box-shadow:0 0 0 3px rgba(25,195,177,.10),0 0 22px rgba(25,195,177,.20)}to{box-shadow:0 0 0 7px rgba(25,195,177,.20),0 0 64px rgba(25,195,177,.52)}}
+.quiz fieldset+fieldset{margin-top:1.6rem;padding-top:1.5rem;border-top:1px solid #2B3B6B}
+.quiz legend{display:flex;align-items:center;gap:.65rem;font-size:1.2rem;margin-bottom:.9rem}.quiz fieldset+fieldset legend{float:left;width:100%}.quiz fieldset+fieldset .ops{clear:both}
+.num{flex:none;width:1.8rem;height:1.8rem;border-radius:50%;background:#fff;color:#06214A;font:800 1rem/1.8rem Sora,system-ui,sans-serif;text-align:center}
+.quiz .ops{gap:.8rem}
+@media(min-width:861px){.quiz #ops{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.quiz .opt{display:flex;align-items:center;justify-content:space-between;gap:.8rem;min-height:62px;background:#22387A;color:#fff;border:2px solid #7F97DC;border-radius:14px;padding:.85rem 1rem;font-weight:700;box-shadow:0 5px 0 #0F1D49;transition:transform .12s,box-shadow .12s,background .15s,border-color .15s}
+.quiz .opt::after{content:"→";flex:none;width:1.9rem;height:1.9rem;border-radius:50%;background:var(--acc);color:#06214A;font:800 1.05rem/1.9rem Sora,system-ui,sans-serif;text-align:center}
+.quiz .opt:hover{background:#2C479A;border-color:var(--acc);transform:translateY(-2px);box-shadow:0 7px 0 #0F1D49}
+.quiz .opt:active{transform:translateY(4px);box-shadow:0 1px 0 #0F1D49}
+.quiz .opt[aria-pressed=true]{background:var(--acc);border-color:#fff;color:#06214A;box-shadow:0 5px 0 #0C7A6F}
+.quiz .opt[aria-pressed=true]::after{content:"✓";background:#06214A;color:#fff}
+.quatro{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin:1.4rem 0}.quatro .card{margin:0}
+@media(max-width:700px){.quatro{grid-template-columns:minmax(0,1fr)}}
+.quatro p{margin:.5rem 0 0}.quatro b{display:block;font:700 .92rem Sora,system-ui,sans-serif}.quatro .tr b{color:#FFC7A8}.quatro .av b{color:var(--acc)}
+.dif{margin:1.6rem 0 0}.dif div{display:grid;grid-template-columns:minmax(0,15rem) minmax(0,1fr);gap:.2rem 1.6rem;padding:1rem 0;border-top:1px solid #2B3B6B}.dif div:last-child{border-bottom:1px solid #2B3B6B}
+.dif dt{font:700 1.05rem/1.4 Sora,system-ui,sans-serif;color:var(--acc)}.dif dd{margin:0}
+@media(max-width:700px){.dif div{grid-template-columns:minmax(0,1fr)}}
+.eu{display:block;width:150px;height:150px;border-radius:18px;object-fit:cover;margin:0 0 1.2rem}
+@media(min-width:861px){.eu{display:none}}
+.caso .prints{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.9rem;overflow:visible}.caso .prints figure{width:auto;min-width:0;max-width:none}.caso .prints img{width:100%;height:auto}
+.quatro h3{margin-bottom:.7rem}
+.ate{margin:1rem 0 0;padding-top:1rem;border-top:1px solid rgba(255,255,255,.2);font-size:.96rem}.ate a{color:#fff;font-weight:700}
+@media(prefers-reduced-motion:reduce){.quiz{animation:none!important}.quiz .opt{transition:none}}
 </style>
 <script data-goatcounter="https://academiadovendedor.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </head>
 <body>
 
-<div class="b2b"><a id="b2b-bar" href="https://wa.me/351936047257?text=Ol%C3%A1%20Jo%C3%A3o%2C%20tenho%20uma%20equipa%20comercial%20e%20gostava%20de%20saber%20mais%20sobre%20a%20forma%C3%A7%C3%A3o%20presencial%20para%20equipas." target="_blank" rel="noopener"><strong>Gere uma equipa comercial?</strong> Formação presencial para equipas · <span class="go">Fale comigo →</span></a></div>
+<div class="b2b"><a id="b2b-bar" href="#empresas"><strong>Tem uma empresa ou equipa comercial?</strong> CRM, automação com IA, SDRs e closers · <span class="go">Ver soluções →</span></a></div>
 <div class="prog" aria-hidden="true"></div>
-<nav class="nav" aria-label="Secções da página"><a class="nav-logo" href="#" aria-label="Academia do Vendedor, voltar ao topo"><img src="img/logo.png" alt="Academia do Vendedor" width="56" height="36"></a><div class="nav-in"><a href="#para-quem">Para quem é</a><a href="#problema">O problema</a><a href="#aulas"><span class="v26">As sessões</span><span class="v27">As aulas</span></a><a href="#conversas">Conversas</a><a href="#diferente">Porque é diferente</a><a href="#quem-sou-eu">Quem sou eu</a><a href="#recebe">O que recebe</a><a href="#preco">Preço</a><a href="#faq">Perguntas</a><a href="#duvidas">Dúvidas</a></div><a class="cta nav-cta" href="#preco">Quero começar</a></nav>
-<header class="hero">
+<nav class="nav" aria-label="Secções da página"><a class="nav-logo" href="#" aria-label="Academia do Vendedor, voltar ao topo"><img src="img/logo.png" alt="Academia do Vendedor" width="56" height="36"></a><div class="nav-in"><a href="#problema">O processo</a><a href="#solucoes">Soluções</a><a href="#conversas">Caso real</a><a href="#diferente">Diferença</a><a href="#quem-sou-eu">Quem sou eu</a><a href="#faq">Perguntas</a><a href="#duvidas">Contacto</a></div><a class="cta nav-cta" href="#topo">Encontrar solução</a></nav>
+<header class="hero" id="topo">
 <div class="w hero-grid">
 <div class="hero-txt">
-<h1>Pare de <span class="hl">perder clientes</span>. Aprenda a abordar, acompanhar e fechar, passo a passo, comigo.</h1>
-<p class="meta"><span class="v26">Mentoria individual online · 3 sessões de 60 minutos</span><span class="v27">3 aulas gravadas + 1 sessão individual de 60 minutos · Online</span> · Para quem vende a clientes em Portugal ou no Brasil</p>
-<p class="v26">Em 3 sessões individuais comigo, online, aprende o método da Academia do Vendedor, do primeiro contacto ao fecho: abordar sem soar a mais um vendedor, responder a quem lhe escreve primeiro começando pelo contexto, fazer follow-up sem perseguir e descobrir a objeção real antes de pedir a decisão.</p>
-<p class="v27">Nas 3 aulas aprende o método da Academia do Vendedor, do primeiro contacto ao fecho: abordar sem soar a mais um vendedor, responder a quem lhe escreve primeiro começando pelo contexto, fazer follow-up sem perseguir e descobrir a objeção real antes de pedir a decisão. Na sessão individual comigo, analisamos uma conversa sua, real, e corrigimos o passo onde ela parou.</p>
-<a class="cta" href="#preco">Quero começar</a>
-<p class="sub"><span class="v26">€147 até 31 de dezembro · Garantia de 7 dias a contar da 1.ª sessão</span><span class="v27">€197 · Garantia de 7 dias a contar da compra</span> · <a href="#conversas" style="color:#fff">Veja conversas reais ↓</a></p>
+<h1>O que faria crescer mais as suas vendas?</h1>
+<p>Mais leads, melhor conversão ou capacidade para acompanhar todas as oportunidades que já tem. Diga-me qual é a prioridade e mostro-lhe a solução indicada.</p>
 </div>
-<figure class="hero-photo"><img src="img/joao.jpg" alt="João, o mentor da Academia do Vendedor" width="640" height="640" fetchpriority="high"></figure>
-<ul class="facts"><li><b>3</b><span class="v26">sessões individuais</span><span class="v27">aulas gravadas</span></li><li><b>60 min</b><span class="v26">cada sessão</span><span class="v27">de sessão individual</span></li><li><b>7 dias</b>de garantia</li></ul>
+<figure class="hero-photo"><img src="img/joao.jpg" alt="João Costa, fundador da Academia do Vendedor" width="640" height="640" fetchpriority="high"></figure>
+<div class="quiz" id="quiz">
+<fieldset><legend><span class="num">1</span>Como vende hoje?</legend><div class="ops dois">
+<button type="button" class="opt q1" id="q-individual" data-v="s" aria-pressed="false">Vendo individualmente</button>
+<button type="button" class="opt q1" id="q-empresa" data-v="e" aria-pressed="false">Tenho empresa ou equipa comercial</button></div></fieldset>
+<fieldset id="dif" hidden><legend><span class="num">2</span>Qual é a prioridade neste momento?</legend><div class="ops" id="ops"></div></fieldset>
+</div>
+<p class="sub">Para quem vende a clientes em Portugal ou no Brasil · <a href="#conversas" style="color:#fff;white-space:nowrap">Veja um caso real ↓</a></p>
 </div>
 </header>
 
-<div class="strip" aria-hidden="true"><div class="track"><span>Contacto</span><span>Abordagem</span><span>Follow-up</span><span>Fecho</span><span>Contacto</span><span>Abordagem</span><span>Follow-up</span><span>Fecho</span><span>Contacto</span><span>Abordagem</span><span>Follow-up</span><span>Fecho</span><span>Contacto</span><span>Abordagem</span><span>Follow-up</span><span>Fecho</span><span>Contacto</span><span>Abordagem</span><span>Follow-up</span><span>Fecho</span><span>Contacto</span><span>Abordagem</span><span>Follow-up</span><span>Fecho</span><span>Contacto</span><span>Abordagem</span><span>Follow-up</span><span>Fecho</span><span>Contacto</span><span>Abordagem</span><span>Follow-up</span><span>Fecho</span></div></div>
+<section id="res" aria-live="polite" tabindex="-1" hidden><div class="w" id="resw"></div></section>
 
-<section id="para-quem">
-<div class="w">
-<h2>Para quem é</h2>
-<p>Para quem vende a clientes <strong>em Portugal ou no Brasil</strong>, ou vende no Brasil e quer chegar também a Portugal. Viva onde viver.</p>
-<ul class="ck">
-<li>Vende e sente que os <strong>resultados ficam abaixo</strong> do que consegue.</li>
-<li>Vende por instinto, <strong>sem método</strong>, e o medo do “não” trava-o.</li>
-<li>Aborda clientes ou recebe pedidos de informação, e eles <strong>deixam de responder</strong>.</li>
-<li>Quer conhecer <strong>o tom e a forma de decidir</strong> dos clientes em Portugal, particulares ou empresas.</li>
-</ul>
-<p class="not"><strong>Não é para si</strong> se procura frases prontas para copiar ou resultados sem pôr nada em prática. Aqui aprende a ler o cliente e a decidir o que dizer.</p>
-</div>
-</section>
+<div class="strip" aria-hidden="true"><div class="track"><span>Contacto</span><span>Abordagem</span><span>Descoberta</span><span>Follow-up</span><span>Fecho</span><span>Contacto</span><span>Abordagem</span><span>Descoberta</span><span>Follow-up</span><span>Fecho</span><span>Contacto</span><span>Abordagem</span><span>Descoberta</span><span>Follow-up</span><span>Fecho</span><span>Contacto</span><span>Abordagem</span><span>Descoberta</span><span>Follow-up</span><span>Fecho</span><span>Contacto</span><span>Abordagem</span><span>Descoberta</span><span>Follow-up</span><span>Fecho</span><span>Contacto</span><span>Abordagem</span><span>Descoberta</span><span>Follow-up</span><span>Fecho</span><span>Contacto</span><span>Abordagem</span><span>Descoberta</span><span>Follow-up</span><span>Fecho</span><span>Contacto</span><span>Abordagem</span><span>Descoberta</span><span>Follow-up</span><span>Fecho</span></div></div>
 
 <section id="problema">
 <div class="w">
-<h2>O problema</h2>
-<p><strong>Já sabe que tem de ouvir o cliente. O difícil é saber o que perguntar, quando avançar e o que responder quando ele diz «preciso de pensar».</strong></p>
-<p>A venda tem 4 passos: <strong>contacto, abordagem, follow-up e fecho</strong>. A maioria só cuida do último. Por isso, a meio do caminho, <strong>o cliente deixa de responder</strong>.</p>
-<div class="card"><h3>Na abordagem</h3><p style="margin:0">A primeira mensagem soa a vendedor e é ignorada. E quando é o cliente a escrever, a resposta vai <strong>direta ao preço</strong>, antes de perceber o que ele procura.</p></div>
-<div class="card"><h3>No follow-up</h3><p style="margin:0">Follow-up não é perseguição, é <strong>processo</strong>: perceber a dor real e ajudar o cliente a decidir, sem pressão e sem desaparecer.</p></div>
-<div class="card"><h3>No fecho</h3><p style="margin:0">O cliente começa por dar uma desculpa. O segredo é <strong>descobrir a objeção real</strong> e dar o passo que desata o nó e fecha a venda.</p></div>
-<p>Em Portugal há mais uma dificuldade: <strong>o tom, a formalidade e a forma de decidir</strong> dos clientes. Quem não os conhece pode nem chegar ao passo seguinte.</p>
-<p>Saber que vender é entender pessoas não chega. <span class="v26">Nas 3 sessões</span><span class="v27">Nas 3 aulas</span> aprende <strong>como</strong> se faz, para aplicar logo nas suas conversas.</p>
+<h2>Onde uma venda avança ou para</h2>
+<p><strong>Ouvir o cliente é o princípio. O difícil é saber o que perguntar, quando avançar e o que responder quando ele diz «preciso de pensar».</strong></p>
+<div class="quatro"><div class="card"><h3>Abordagem</h3><p class="tr"><b>Trava quando</b>A mensagem soa a vendedor, ou a resposta vai logo para o preço.</p><p class="av"><b>Avança quando</b>Parte de algo concreto sobre a pessoa e faz uma só pergunta.</p></div><div class="card"><h3>Descoberta</h3><p class="tr"><b>Trava quando</b>A solução é apresentada antes de se perceber o que o cliente quer mudar.</p><p class="av"><b>Avança quando</b>Ficam claras a necessidade real, a prioridade e quem decide.</p></div><div class="card"><h3>Follow-up</h3><p class="tr"><b>Trava quando</b>Só se volta para perguntar se já decidiu.</p><p class="av"><b>Avança quando</b>Volta-se com um motivo novo, ligado ao que o cliente contou, e com data.</p></div><div class="card"><h3>Fecho</h3><p class="tr"><b>Trava quando</b>Responde-se à primeira desculpa, ou dá-se logo um desconto.</p><p class="av"><b>Avança quando</b>Descobre-se a objeção real e dá-se o passo que falta para decidir.</p></div></div>
+<p>Todas as soluções partem daqui. O Kit e as aulas mostram o que perguntar e responder em cada passo. O acompanhamento corrige as suas conversas. O CRM e a automação põem o processo a funcionar na empresa, e os SDRs e closers aplicam-no com os clientes.</p>
 </div>
 </section>
 
-<section id="aulas">
-<div class="w">
-<h2><span class="v26">As 3 sessões</span><span class="v27">3 aulas e uma conversa sua</span></h2>
-<p class="v26">3 sessões individuais, online, de 60 minutos cada, uma por semana, com data combinada consigo. Cada sessão termina numa ação concreta para aplicar com os seus clientes.</p>
-<p class="v27">3 aulas gravadas, para ver ao seu ritmo, e 1 sessão individual comigo, online, de 60 minutos, com data combinada consigo. Cada aula termina numa ação concreta para aplicar com os seus clientes.</p>
-<div class="card"><h3><span class="v26">Sessão</span><span class="v27">Aula</span> 1: Mentalidade de Vendas</h3><p style="margin:0 0 .5rem"><span class="v26">Esta sessão</span><span class="v27">Esta aula</span> introduz a Mentalidade Blindada, o pilar da Academia: continuar, com método, quando os resultados demoram.</p><ul><li>O “não” não é rejeição, é informação.</li><li>Vender de cabeça fria, mesmo sob pressão.</li><li>A rotina de quem fecha vendas.</li><li>O que fazer numa semana sem resultados.</li><li>Separar o esforço do resultado.</li><li>Como recuperar de um mau dia.</li></ul></div>
-<div class="card"><h3><span class="v26">Sessão</span><span class="v27">Aula</span> 2: Abordagem</h3><ul><li>Perceber o cliente antes de falar com ele.</li><li>Uma primeira abordagem que não soe a mais um vendedor.</li><li>Quando é o cliente a escrever primeiro: como responder para perceber o que procura, em vez de despejar informação.</li><li>Abordagem por mensagem e por chamada: os 4 perfis de cliente, como reconhecer cada um e adaptar a conversa.</li><li>Qualificar: perceber se resolver isto é mesmo prioridade para o cliente agora, antes de investir tempo na conversa.</li><li>Os erros que fazem o cliente deixar de responder.</li><li>Abordar clientes em Portugal, particulares ou empresas: como decidem, que tom usar, o nível de formalidade e como lidar com a desconfiança inicial.</li></ul></div>
-<div class="card"><h3><span class="v26">Sessão</span><span class="v27">Aula</span> 3: Follow-up e Fecho por Passos</h3><ul><li>A cadência de follow-up: quando, quantas vezes e o que dizer.</li></ul>
-<p style="margin:1rem 0 0"><strong>Os 5 passos do fecho, cada um a acrescentar valor ao cliente:</strong></p>
-<ol class="steps"><li>Perceber a necessidade real: a dor aparente e a dor real, com as 4 perguntas de descoberta</li><li>Mostrar o custo de continuar como está, com os números do próprio cliente</li><li>Apresentar a solução ligada ao que ele disse</li><li>Tratar as objeções: descobrir a objeção real, isolar a objeção ao preço e responder a «preciso de pensar»</li><li>Pedir a decisão sem pressão, deixando o cliente dizer por ele o valor que vê</li></ol></div>
-<div class="card v27"><h3>Sessão individual: a sua conversa</h3><p style="margin:0 0 .5rem">60 minutos comigo, a analisar uma conversa de venda sua, real.</p><ul><li>Em que passo a conversa parou, e porquê.</li><li>O que o cliente mostrou e passou despercebido.</li><li>O que corrigir na próxima conversa, com uma ação concreta.</li></ul></div>
-<p>Aqui, a mentalidade não é motivação vazia: <span class="v26">cada sessão</span><span class="v27">cada aula</span> termina numa ação concreta e mensurável.</p>
-</div>
+<section id="solucoes">
+<div class="w sol"><h2>Conheça todas as soluções</h2>
+<h3 class="g">Para quem vende individualmente</h3><div id="ls"></div>
+<h3 class="g" id="empresas">Para empresas e equipas comerciais</h3><p>Três peças do mesmo processo. Pode começar por uma ou juntar CRM e automação desde o início, com um só diagnóstico para as duas.</p>
+<ul class="pec"><li><b>CRM</b><span>A base. Guarda leads e clientes, com a fase e o próximo passo.</span></li><li><b>Automação</b><span>O volume. Aborda, responde e faz follow-up, e regista tudo no CRM.</span></li><li><b>SDRs e closers</b><span>As pessoas. Fazem as chamadas, as reuniões e o fecho.</span></li></ul><div id="le"></div></div>
 </section>
 
 <section id="conversas">
 <div class="w">
-<h2>Conversas reais</h2>
-<p>Três vendas reais, pela ordem em que aconteceram. Do “agora não” e do “tá muito caro” até à abordagem a frio, sempre até ao pagamento.</p>
-<div class="conv"><h3>Conversa 1 · Oficina e stand automóvel</h3><p>Do “agora não” ao pagamento: 8 capturas, sem mensagens cortadas. <strong class="sw">Deslize para o lado →</strong></p><div class="prints">
-<figure><button type="button" data-i="0" aria-label="Ampliar: Conversa 1 · Oficina e stand automóvel, captura 1: Perguntar se ainda faz sentido e combinar quando voltar a falar."><img src="prints/conversa-01.jpg" alt="Conversa 1 · Oficina e stand automóvel, captura 1: Perguntar se ainda faz sentido e combinar quando voltar a falar." loading="lazy" width="720" height="1688"></button><figcaption><b>1. Follow-up</b>Perguntar se ainda faz sentido e combinar quando voltar a falar.</figcaption></figure>
-<figure><button type="button" data-i="1" aria-label="Ampliar: Conversa 1 · Oficina e stand automóvel, captura 2: Perguntar o que está a travar a decisão."><img src="prints/conversa-02.jpg" alt="Conversa 1 · Oficina e stand automóvel, captura 2: Perguntar o que está a travar a decisão." loading="lazy" width="720" height="1688"></button><figcaption><b>2. Proposta</b>Perguntar o que está a travar a decisão.</figcaption></figure>
-<figure><button type="button" data-i="2" aria-label="Ampliar: Conversa 1 · Oficina e stand automóvel, captura 3: Retomar a análise e perguntar o custo de não mudar."><img src="prints/conversa-03.jpg" alt="Conversa 1 · Oficina e stand automóvel, captura 3: Retomar a análise e perguntar o custo de não mudar." loading="lazy" width="720" height="1688"></button><figcaption><b>3. Follow-up</b>Retomar a análise e perguntar o custo de não mudar.</figcaption></figure>
-<figure><button type="button" data-i="3" aria-label="Ampliar: Conversa 1 · Oficina e stand automóvel, captura 4: Partilhar conversas com outros clientes."><img src="prints/conversa-04.jpg" alt="Conversa 1 · Oficina e stand automóvel, captura 4: Partilhar conversas com outros clientes." loading="lazy" width="720" height="1688"></button><figcaption><b>4. Follow-up</b>Partilhar conversas com outros clientes.</figcaption></figure>
-<figure><button type="button" data-i="4" aria-label="Ampliar: Conversa 1 · Oficina e stand automóvel, captura 5: “Agora não.” Respeitar e combinar uma data."><img src="prints/conversa-05.jpg" alt="Conversa 1 · Oficina e stand automóvel, captura 5: “Agora não.” Respeitar e combinar uma data." loading="lazy" width="720" height="1688"></button><figcaption><b>5. Resposta</b>“Agora não.” Respeitar e combinar uma data.</figcaption></figure>
-<figure><button type="button" data-i="5" aria-label="Ampliar: Conversa 1 · Oficina e stand automóvel, captura 6: Diagnóstico antes de dar o preço."><img src="prints/conversa-06.jpg" alt="Conversa 1 · Oficina e stand automóvel, captura 6: Diagnóstico antes de dar o preço." loading="lazy" width="720" height="1688"></button><figcaption><b>6. O cliente volta</b>Diagnóstico antes de dar o preço.</figcaption></figure>
-<figure><button type="button" data-i="6" aria-label="Ampliar: Conversa 1 · Oficina e stand automóvel, captura 7: Preço, prazo e “Sim, concordo”."><img src="prints/conversa-07.jpg" alt="Conversa 1 · Oficina e stand automóvel, captura 7: Preço, prazo e “Sim, concordo”." loading="lazy" width="720" height="1688"></button><figcaption><b>7. Fecho</b>Preço, prazo e “Sim, concordo”.</figcaption></figure>
-<figure><button type="button" data-i="7" aria-label="Ampliar: Conversa 1 · Oficina e stand automóvel, captura 8: Comprovativo recebido."><img src="prints/conversa-08.jpg" alt="Conversa 1 · Oficina e stand automóvel, captura 8: Comprovativo recebido." loading="lazy" width="720" height="1688"></button><figcaption><b>8. Pagamento</b>Comprovativo recebido.</figcaption></figure>
-</div></div>
-<div class="conv"><h3>Conversa 2 · Workshop de formação</h3><p>Da objeção “tá muito caro” ao “Ok, aí fechamos”: 6 capturas, sem mensagens cortadas. <strong class="sw">Deslize para o lado →</strong></p><div class="prints">
-<figure><button type="button" data-i="8" aria-label="Ampliar: Conversa 2 · Workshop de formação, captura 1: “Tá muito caro”: há uma proposta mais barata. Responder sem baixar o preço."><img src="prints/conversa-10.jpg" alt="Conversa 2 · Workshop de formação, captura 1: “Tá muito caro”: há uma proposta mais barata. Responder sem baixar o preço." loading="lazy" width="720" height="1688"></button><figcaption><b>1. Objeção de preço</b>“Tá muito caro”: há uma proposta mais barata. Responder sem baixar o preço.</figcaption></figure>
-<figure><button type="button" data-i="9" aria-label="Ampliar: Conversa 2 · Workshop de formação, captura 2: Retomar a proposta e a comparação com a outra opção."><img src="prints/conversa-11.jpg" alt="Conversa 2 · Workshop de formação, captura 2: Retomar a proposta e a comparação com a outra opção." loading="lazy" width="720" height="1688"></button><figcaption><b>2. Follow-up</b>Retomar a proposta e a comparação com a outra opção.</figcaption></figure>
-<figure><button type="button" data-i="10" aria-label="Ampliar: Conversa 2 · Workshop de formação, captura 3: Se o site lhe trouxesse os clientes que deseja, trocaria esses resultados pelo investimento de volta? O preço deixa de parecer caro."><img src="prints/conversa-12.jpg" alt="Conversa 2 · Workshop de formação, captura 3: Se o site lhe trouxesse os clientes que deseja, trocaria esses resultados pelo investimento de volta? O preço deixa de parecer caro." loading="lazy" width="720" height="1688"></button><figcaption><b>3. A pergunta da troca</b>Se o site lhe trouxesse os clientes que deseja, trocaria esses resultados pelo investimento de volta? O preço deixa de parecer caro.</figcaption></figure>
-<figure><button type="button" data-i="11" aria-label="Ampliar: Conversa 2 · Workshop de formação, captura 4: O que fica por resolver e o pagamento em prestações."><img src="prints/conversa-13.jpg" alt="Conversa 2 · Workshop de formação, captura 4: O que fica por resolver e o pagamento em prestações." loading="lazy" width="720" height="1688"></button><figcaption><b>4. Custo de não agir</b>O que fica por resolver e o pagamento em prestações.</figcaption></figure>
-<figure><button type="button" data-i="12" aria-label="Ampliar: Conversa 2 · Workshop de formação, captura 5: 249 € em 3 prestações: “Ok, aí fechamos.”"><img src="prints/conversa-14.jpg" alt="Conversa 2 · Workshop de formação, captura 5: 249 € em 3 prestações: “Ok, aí fechamos.”" loading="lazy" width="720" height="1688"></button><figcaption><b>5. Fecho</b>249 € em 3 prestações: “Ok, aí fechamos.”</figcaption></figure>
-<figure><button type="button" data-i="13" aria-label="Ampliar: Conversa 2 · Workshop de formação, captura 6: A cliente manda um GIF e a resposta entra na brincadeira, para criar empatia. Contrato combinado e ela pergunta: “O que pagaria hoje?”"><img src="prints/conversa-15.jpg" alt="Conversa 2 · Workshop de formação, captura 6: A cliente manda um GIF e a resposta entra na brincadeira, para criar empatia. Contrato combinado e ela pergunta: “O que pagaria hoje?”" loading="lazy" width="720" height="1688"></button><figcaption><b>6. Empatia e próximo passo</b>A cliente manda um GIF e a resposta entra na brincadeira, para criar empatia. Contrato combinado e ela pergunta: “O que pagaria hoje?”</figcaption></figure>
-</div></div>
-<div class="conv"><h3>Conversa 3 · Clínica dentária</h3><p>Da abordagem a frio ao pagamento: 2 capturas. <strong class="sw">Deslize para o lado →</strong></p><div class="prints">
-<figure><button type="button" data-i="14" aria-label="Ampliar: Conversa 3 · Clínica dentária, captura 1: Primeiro contacto com dados reais da clínica e um diagnóstico gratuito em anexo. A resposta: “qual seria o valor?”"><img src="prints/conversa-16.jpg" alt="Conversa 3 · Clínica dentária, captura 1: Primeiro contacto com dados reais da clínica e um diagnóstico gratuito em anexo. A resposta: “qual seria o valor?”" loading="lazy" width="720" height="1688"></button><figcaption><b>1. Abordagem a frio</b>Primeiro contacto com dados reais da clínica e um diagnóstico gratuito em anexo. A resposta: “qual seria o valor?”</figcaption></figure>
-<figure><button type="button" data-i="15" aria-label="Ampliar: Conversa 3 · Clínica dentária, captura 2: Transferência de 390 € recebida, 22 dias depois do primeiro contacto."><img src="prints/conversa-17.jpg" alt="Conversa 3 · Clínica dentária, captura 2: Transferência de 390 € recebida, 22 dias depois do primeiro contacto." loading="lazy" width="720" height="1688"></button><figcaption><b>2. Pagamento</b>Transferência de 390 € recebida, 22 dias depois do primeiro contacto.</figcaption></figure>
-</div></div>
-<div class="card" style="margin-top:1.5rem;border-left:4px solid var(--acc)"><h3>Estas capturas mostram o que eu disse. Não mostram porquê.</h3><p style="margin:0">Copiar uma mensagem não chega: a mesma frase que fecha uma venda pode fazer perder outra. <span class="v26">Nas sessões</span><span class="v27">Nas aulas</span> aprende o que está por trás de cada mensagem: como ler o cliente, que pergunta usar em cada momento e como a adaptar à sua forma de vender.</p></div>
-<p class="note">Nomes, contactos, fotografias e dados de pagamento estão tapados para proteger os clientes.</p>
+<h2>Um caso real</h2>
+<div class="caso"><div>
+<h3>Da primeira mensagem ao pagamento, com um grupo de clínicas</h3>
+<ol class="steps"><li><strong>Abordagem a frio</strong>, com dados reais do negócio e uma análise em anexo.</li><li><strong>Resposta no dia seguinte:</strong> «Como temos 4 clínicas, qual seria o valor?»</li><li><strong>390 € recebidos</strong> 22 dias depois do primeiro contacto.</li></ol>
+<p style="margin-top:1.4rem">Com uma empresa, a primeira mensagem pode levar uma análise, porque há dados públicos para a fazer. Com quem vende sozinho, ou quando não há dados, começa por algo concreto sobre a pessoa e uma pergunta.</p><p><strong>A forma muda. O princípio é o mesmo: perceber antes de apresentar.</strong></p>
+</div><div class="prints"><figure><button type="button" data-i="0" aria-label="Ampliar: Caso real · Clínicas dentárias, captura 1: Primeiro contacto com dados reais da clínica e um diagnóstico gratuito em anexo. A resposta: “qual seria o valor?”"><img src="prints/conversa-16.jpg" alt="Caso real · Clínicas dentárias, captura 1: Primeiro contacto com dados reais da clínica e um diagnóstico gratuito em anexo. A resposta: “qual seria o valor?”" loading="lazy" width="720" height="1688"></button><figcaption><b>1. Abordagem a frio</b>Primeiro contacto com dados reais da clínica e um diagnóstico gratuito em anexo. A resposta: “qual seria o valor?”</figcaption></figure><figure><button type="button" data-i="1" aria-label="Ampliar: Caso real · Clínicas dentárias, captura 2: Transferência de 390 € recebida, 22 dias depois do primeiro contacto."><img src="prints/conversa-17.jpg" alt="Caso real · Clínicas dentárias, captura 2: Transferência de 390 € recebida, 22 dias depois do primeiro contacto." loading="lazy" width="720" height="1688"></button><figcaption><b>2. Pagamento</b>Transferência de 390 € recebida, 22 dias depois do primeiro contacto.</figcaption></figure></div></div>
+<p class="note">Toque numa imagem para a ampliar. Nomes, contactos e dados de pagamento estão tapados.</p>
 </div>
 </section>
 
 <section id="diferente">
 <div class="w">
 <h2>Porque é diferente</h2>
-<div class="tiles">
-<div class="tile v27"><h3>A sua conversa, não um exemplo</h3><p>Na sessão individual analisamos uma conversa que já teve com um cliente: em que passo parou, porquê e o que corrigir a seguir.</p></div>
-<div class="tile v26"><h3>Individual, de verdade</h3><p>As sessões são individuais: o ritmo, as perguntas e os exemplos são os seus, não os de uma turma de vinte pessoas.</p></div>
-<div class="tile"><h3>Adaptada a Portugal e ao Brasil</h3><p>Cada mercado decide de forma diferente: em Portugal, o tom formal e a cautela dos clientes, particulares e empresas; no Brasil, uma abordagem mais direta. Venda num mercado ou nos dois.</p></div>
-<div class="tile"><h3>Sem frases para decorar</h3><p>Vai aprender a ler o cliente e a escolher a pergunta certa em cada momento. As frases decoradas notam-se. O método não.</p></div>
-<div class="tile"><h3>Prova real</h3><p>Mais acima pode ver as minhas conversas, do primeiro “não” ao pagamento. É o mesmo método que ensino.</p></div>
-</div>
+<p>Todas as soluções têm a mesma mentalidade de vendas: perceber a pessoa antes de apresentar e só depois falar do valor. O que muda é a forma de a aplicar.</p>
+<dl class="dif"><div><dt>Kit de Conversas</dt><dd>Mostra o que perguntar e quando avançar, em vez de frases iguais para todos os clientes.</dd></div><div><dt>Aulas + Análise</dt><dd>Aprende o processo completo e vê uma conversa sua analisada, com o ponto exato a corrigir.</dd></div><div><dt>Acompanhamento 1:1</dt><dd>Trabalha as suas conversas em aberto, com uma tarefa por sessão, revista na seguinte.</dd></div><div><dt>CRM</dt><dd>Nenhuma proposta avança sem ficar registado o que o cliente precisa, quem decide e o próximo passo.</dd></div><div><dt>Automação com IA</dt><dd>Percebe o caso antes de falar de valores e volta com um motivo, em vez de enviar um menu.</dd></div><div><dt>SDRs e closers</dt><dd>Entram com método e formação nos casos reais da sua empresa, e são acompanhados por métricas.</dd></div></dl>
+<p style="margin-top:1.4rem"><strong>Para Portugal e para o Brasil.</strong> Em Portugal contam o tom formal e a cautela de quem decide. No Brasil, a conversa é mais direta. O método adapta-se aos dois.</p>
 </div>
 </section>
 
 <section id="quem-sou-eu">
 <div class="w">
 <h2>Quem sou eu</h2>
-<div class="about">
-<img src="img/joao.jpg" alt="João, fundador da Academia do Vendedor" width="640" height="640">
-<div>
-<p>Sou o João, sou português e faço vendas e abordagens a clientes por mensagem, por chamada e em reuniões presenciais. Conheço por dentro como as empresas em Portugal decidem: quem responde, quem ignora e porquê.</p>
-<p>Vendo os meus próprios serviços a empresas portuguesas, de oficinas a clínicas e formadores. Mais acima tem três dessas conversas, do início ao pagamento.</p>
-<p>Criei este método para quem quer vender mais e conduzir melhor as conversas com os clientes, em Portugal ou no Brasil.</p>
-</div>
-</div>
+<img class="eu" src="img/joao.jpg" alt="João Costa" width="150" height="150" loading="lazy">
+<p>Sou o João Costa, sou português e vendo por mensagem, por chamada e em reuniões. Conheço por dentro como as empresas em Portugal decidem: quem responde, quem ignora e porquê.</p>
+<p>Vendo os meus próprios serviços a empresas portuguesas, de oficinas a clínicas. Criei este método para quem quer vender mais e conduzir melhor as conversas com os clientes.</p>
 <dialog class="lb" aria-label="Captura ampliada"><img alt=""><p></p><div class="lb-nav"><button type="button" class="pv">‹ Anterior</button><button type="button" class="x">Fechar</button><button type="button" class="nx">Seguinte ›</button></div></dialog>
-</div>
-</section>
-
-
-
-<section id="recebe">
-<div class="w">
-<h2>O que recebe</h2>
-<div class="v26">
-<ul class="ck">
-<li><strong>3 sessões individuais de 60 minutos</strong> comigo, online</li>
-<li><strong>Gravação de cada sessão</strong>, só para si, com acesso vitalício</li>
-<li><strong>Biblioteca de perguntas e follow-ups</strong>, para cada fase da venda</li>
-</ul>
-<div class="card"><h3>Bónus</h3><ul><li><strong>Pack de Objeções:</strong> as 20 objeções mais comuns e como responder a cada uma.</li><li><strong>Calendário de Follow-ups:</strong> para nunca mais perder um cliente por falta de seguimento.</li></ul></div>
-</div>
-<ul class="ck v27">
-<li><strong>Aula 1: Mentalidade de Vendas</strong>, gravada</li>
-<li><strong>Aula 2: Abordagem</strong>, gravada</li>
-<li><strong>Aula 3: Follow-up e Fecho por Passos</strong>, gravada</li>
-<li><strong>1 sessão individual de 60 minutos</strong> comigo, online, a analisar uma conversa sua</li>
-</ul>
-<p class="v27">Já tem o Kit de Conversas? O valor do Kit é abatido, se entrar nos 30 dias a seguir à compra.</p>
-<a class="cta" href="#preco"><span class="v26">Quero entrar na mentoria</span><span class="v27">Quero começar</span></a>
-</div>
-</section>
-
-<section id="como-funciona">
-<div class="w">
-<h2>Como funciona</h2>
-<ol class="steps v26">
-<li><strong>Garante a sua inscrição</strong> em poucos minutos, com MB Way ou cartão.</li>
-<li><strong>Marcamos a 1.ª sessão</strong> logo a seguir à inscrição.</li>
-<li><strong>Fazemos 3 sessões de 60 minutos</strong>, uma por semana, com exemplos reais de vendas em Portugal.</li>
-<li><strong>Fica com as gravações e os materiais</strong> para rever sempre que precisar.</li>
-</ol>
-<ol class="steps v27">
-<li><strong>Garante a sua inscrição</strong> em poucos minutos.</li>
-<li><strong>Recebe o acesso às 3 aulas</strong>, na área de membros, para ver ao seu ritmo.</li>
-<li><strong>Escolhe uma conversa sua</strong>, com um cliente real, e combinamos a data da sessão.</li>
-<li><strong>Fazemos a sessão de 60 minutos</strong> e fica a saber o que corrigir na próxima conversa.</li>
-</ol>
-</div>
-</section>
-
-<section id="preco">
-<div class="w">
-<h2>Preço e garantia</h2>
-<div class="price">
-<p><span class="v26">Preço de lançamento</span><span class="v27">Sistema + Análise</span></p>
-<b class="v26">€147</b><b class="v27">€197</b>
-<p><strong>Investimento único:</strong> <span class="v26">3 sessões individuais de 60 minutos, gravações, biblioteca de perguntas e follow-ups e 2 bónus.</span><span class="v27">3 aulas gravadas e 1 sessão individual de 60 minutos a analisar uma conversa sua.</span></p>
-<p class="v27">As 3 aulas ficam disponíveis em janeiro de 2027. A data confirma-se consigo antes de pagar.</p>
-<p class="v26">Sobe para €197 a 1 de janeiro de 2027.<span id="faltam"></span></p>
-<a class="cta" href="#preco" id="checkout-preco"><span class="v26">Entrar por €147, com garantia</span><span class="v27">Entrar por €197, com garantia</span></a>
-<p class="pay"><span class="v26">Garantia de 7 dias a contar da 1.ª sessão</span><span class="v27">Garantia de 7 dias a contar da compra</span><br><span class="pay-como">Pagamento seguro pela Stripe: MB Way ou cartão</span></p>
-</div>
-<h3>Garantia de 7 dias, a contar <span class="v26">da 1.ª sessão</span><span class="v27">da compra</span></h3>
-<p class="v26">Faça a 1.ª sessão. Se não vir valor, basta contactar-me por e-mail, Instagram ou WhatsApp, nos 7 dias a contar da 1.ª sessão, e devolvo-lhe o valor investido. O risco é meu, não é seu.</p>
-<p class="v27">Se não vir valor, basta contactar-me por e-mail, Instagram ou WhatsApp, nos 7 dias a contar da compra, e devolvo-lhe o valor investido. O risco é meu, não é seu.</p>
-<div class="card mg-card mg-hook" id="mini-guia" hidden>
-<p class="eyebrow">Ainda não tem a certeza?</p>
-<h3>Comece pelo mini-guia “5 Mensagens de Abordagem”</h3>
-<p>Guia prático em PDF (11 páginas), para quem vende em Portugal, por <strong><span class="v26">€9,90</span><span class="v27">€12,90</span></strong>. São 5 mensagens-modelo, com a lógica por trás de cada uma, para adaptar à sua forma de vender:</p>
-<ul class="ck">
-<li>abordar com contexto, e não como mais um vendedor;</li>
-<li>responder a “quanto custa?” começando pelo contexto;</li>
-<li>pedir que o apresentem, na sua rede atual;</li>
-<li>marcar a conversa de diagnóstico;</li>
-<li>reativar quem deixou de responder.</li>
-</ul>
-<a class="cta cta-alt mg-buy" href="#">Quero o mini-guia · <span class="v26">€9,90</span><span class="v27">€12,90</span></a>
-<p class="note">Pagamento seguro pela Hotmart. Recebe o guia por e-mail logo a seguir à compra. O mini-guia dá-lhe o ponto de partida; <span class="v26">a mentoria individual leva-o</span><span class="v27">com as aulas, vai</span> do contacto ao fecho.</p>
-</div>
-<p style="margin-top:1.5rem">Ainda tem dúvidas? <a href="#duvidas">Deixe o seu contacto</a><span class="wa-hook" hidden> ou <a id="wa-direto" href="#" target="_blank" rel="noopener">fale comigo no WhatsApp</a></span>.</p>
 </div>
 </section>
 
 <section id="faq">
 <div class="w">
 <h2>Perguntas frequentes</h2>
-<details class="v26"><summary>Estou a começar nas vendas. Isto é para mim?</summary><p>Sim. Como as sessões são individuais, partimos do ponto onde está: serve tanto para quem está a começar como para quem já vende e quer mais resultados.</p></details>
-<details class="v27"><summary>Estou a começar nas vendas. Isto é para mim?</summary><p>Sim. As aulas partem do primeiro contacto e vão até ao fecho. A sessão individual parte do ponto onde está: serve tanto para quem está a começar como para quem já vende e quer mais resultados.</p></details>
-<details class="v26"><summary>Quanto tempo preciso por semana?</summary><p>Uma sessão de 60 minutos por semana e a ação concreta com que cada sessão termina, para aplicar nas suas conversas reais.</p></details>
-<details class="v27"><summary>Quanto tempo preciso?</summary><p>Vê as 3 aulas ao seu ritmo e aplica a ação concreta com que cada uma termina. A sessão individual dura 60 minutos.</p></details>
-<details class="v26"><summary>Quando começa?</summary><p>Logo a seguir à inscrição, combinamos consigo a data da 1.ª sessão. As seguintes ficam uma por semana.</p></details>
-<details class="v27"><summary>Quando começa?</summary><p>As 3 aulas ficam disponíveis em janeiro de 2027. A data confirma-se consigo antes de pagar. A sessão individual marca-se depois, na data que combinarmos.</p></details>
-<details class="v26"><summary>Como são as sessões?</summary><p>São individuais, por videochamada: só nós os dois. 60 minutos cada, uma por semana. Em cada sessão aprende um passo do método, com exemplos reais, e sai com uma ação concreta para aplicar.</p></details>
-<details class="v27"><summary>Como é a sessão individual?</summary><p>É por videochamada: só nós os dois, durante 60 minutos. Traz uma conversa de venda sua, real, e vemos em que passo parou, porquê e o que corrigir na próxima.</p></details>
-<details class="v26"><summary>E se não puder no dia marcado?</summary><p>Remarcamos. Basta avisar com 24 horas de antecedência.</p></details>
-<details class="v27"><summary>E se não puder no dia marcado para a sessão?</summary><p>Remarcamos. Basta avisar com 24 horas de antecedência.</p></details>
-<details class="v26"><summary>Vim do Brasil. Isto serve para mim?</summary><p>Sim. A mentoria é para quem vende em Portugal ou no Brasil, venha de onde vier. Se acabou de chegar a Portugal, a Sessão 2 ajuda a perceber o tom, a formalidade e a desconfiança inicial dos clientes em Portugal, particulares e empresas.</p></details>
-<details class="v27"><summary>Vim do Brasil. Isto serve para mim?</summary><p>Sim. É para quem vende em Portugal ou no Brasil, venha de onde vier. Se acabou de chegar a Portugal, a Aula 2 ajuda a perceber o tom, a formalidade e a desconfiança inicial dos clientes em Portugal, particulares e empresas.</p></details>
-<details class="v26"><summary>Vivo fora de Portugal. A mentoria serve-me?</summary><p>Sim. As sessões são online e pode fazê-las de qualquer país, com clientes em Portugal ou no Brasil.</p></details>
-<details class="v27"><summary>Vivo fora de Portugal. Isto serve-me?</summary><p>Sim. As aulas e a sessão são online e pode fazê-las de qualquer país, com clientes em Portugal ou no Brasil.</p></details>
-<details class="v26"><summary>Vendo só para clientes no Brasil. Serve para mim?</summary><p>Sim. O método é o mesmo, e as sessões adaptam-se ao seu tipo de cliente. Se quiser chegar também a clientes em Portugal, trabalhamos isso consigo.</p></details>
-<details class="v27"><summary>Vendo só para clientes no Brasil. Serve para mim?</summary><p>Sim. O método é o mesmo, e na sessão individual trabalhamos uma conversa sua, com o seu tipo de cliente.</p></details>
-<details class="v26"><summary>Isto serve para a minha área de vendas?</summary><p>O método é o mesmo por mensagem, por chamada ou presencialmente. Nas sessões, o foco é a mensagem e a chamada, sobretudo as abordagens: tanto quando o cliente lhe escreve primeiro como quando é a pessoa que vende a fazer o primeiro contacto.</p></details>
-<details class="v27"><summary>Isto serve para a minha área de vendas?</summary><p>O método é o mesmo por mensagem, por chamada ou presencialmente. O foco é a mensagem e a chamada, sobretudo as abordagens: tanto quando o cliente lhe escreve primeiro como quando é a pessoa que vende a fazer o primeiro contacto.</p></details>
-<details class="v26"><summary>As sessões são gravadas?</summary><p>Sim, para que as possa rever sempre que quiser. A gravação é só para si e não é partilhada com ninguém.</p></details>
-<details class="v26"><summary>Recebo um certificado?</summary><p>Não. Esta não é uma formação certificada: é uma mentoria prática e individual, para vender melhor.</p></details>
-<details class="v27"><summary>Recebo um certificado?</summary><p>Não. Esta não é uma formação certificada: é um método prático, com uma conversa sua analisada, para vender melhor.</p></details>
-<details class="v26"><summary>Há garantia de resultados?</summary><p>Não. Ninguém honesto pode garantir resultados em vendas. Garanto o método, o meu acompanhamento e o reembolso, se a 1.ª sessão não lhe trouxer valor.</p></details>
-<details class="v27"><summary>Há garantia de resultados?</summary><p>Não. Ninguém honesto pode garantir resultados em vendas. Garanto o método, a análise da sua conversa e o reembolso nos 7 dias a contar da compra, se não vir valor.</p></details>
-<details class="v26"><summary>E depois das 3 sessões?</summary><p>Pode continuar comigo no Acompanhamento 1:1, durante 3 meses, a aplicar o método às suas conversas reais. Falamos disso no fim da 3.ª sessão, sem compromisso.</p></details>
-<details class="v27"><summary>E depois da sessão?</summary><p>Pode continuar comigo no Acompanhamento 1:1, durante 3 meses, a aplicar o método às suas conversas reais. Falamos disso no fim da sessão, sem compromisso.</p></details>
-<details class="mg-hook" hidden><summary>O que é o mini-guia “5 Mensagens de Abordagem”?</summary><p>É um guia prático em PDF, de 11 páginas, com 5 mensagens-modelo e a lógica por trás de cada uma: abordar com contexto, responder a “quanto custa?”, pedir que o apresentem, marcar a conversa de diagnóstico e reativar quem deixou de responder. Recebe-o por e-mail logo a seguir à compra. <span class="v26">Não substitui a mentoria: dá-lhe o ponto de partida, e a mentoria individual leva-o do contacto ao fecho.</span><span class="v27">Dá-lhe o ponto de partida; com as aulas, vai do contacto ao fecho.</span> <a href="#mini-guia">Ver o mini-guia</a>.</p></details>
-<details class="v26"><summary>Como faço a inscrição?</summary><p>Escolha a forma mais cómoda: MB Way ou cartão de débito ou de crédito. Logo a seguir, combinamos consigo a data da 1.ª sessão.</p></details>
-<details class="v27"><summary>Como faço a inscrição?</summary><p>Carregue no botão de inscrição, na secção do preço. Se tiver alguma dúvida antes de pagar, fale comigo no WhatsApp.</p></details>
+<details><summary>Por que solução devo começar?</summary><p>Se vende sozinho e quer saber o que escrever em cada passo, pelo Kit de Conversas. Se quer perceber onde perde vendas, pelas Aulas + Análise. Se tem muitas conversas todas as semanas, pelo Acompanhamento 1:1. Numa empresa, depende de faltar organização, capacidade de resposta ou pessoas: as duas perguntas no topo da página ajudam a escolher.</p></details>
+<details><summary>Estou a começar nas vendas. Isto é para mim?</summary><p>Sim. O Kit e as Aulas + Análise partem do primeiro contacto com o cliente. Para a análise individual, convém já ter pelo menos uma conversa real.</p></details>
+<details><summary>Quando tenho acesso?</summary><p>O Kit é um PDF para começar a usar logo. As 3 aulas ficam disponíveis em janeiro de 2027, e a data confirma-se consigo antes de pagar. A análise individual marca-se na data que combinarmos.</p></details>
+<details><summary>Como começo?</summary><p>Responda às duas perguntas no topo da página, ou escolha uma solução. Se vende sozinho, confirmo consigo a solução e envio-lhe o pagamento. Se é uma empresa, a primeira conversa serve para perceber o que procura, e a proposta segue por escrito.</p></details>
+<details><summary>Isto serve para a minha área de vendas?</summary><p>O método é o mesmo por mensagem, por chamada ou presencialmente. O foco é a mensagem e a chamada, tanto quando o cliente escreve primeiro como quando é a pessoa que vende a fazer o primeiro contacto.</p></details>
+<details><summary>Posso mostrar conversas com clientes meus?</summary><p>Pode. Tape os nomes, as fotografias e os números antes de as enviar. As conversas servem só para a análise.</p></details>
+<details><summary>Vendo no Brasil, ou sou do Brasil e vendo em Portugal. Serve para mim?</summary><p>Sim. O método é o mesmo, e a forma de conversar adapta-se ao mercado. Para quem vende em Portugal, trabalhamos também o tom, a formalidade e a desconfiança inicial dos clientes.</p></details>
+<details><summary>Já tenho um CRM. Preciso de outro?</summary><p>Não necessariamente. Primeiro vejo se o que tem serve o seu processo de vendas. Muitas vezes falta o método dentro da ferramenta, e não a ferramenta.</p></details>
+<details><summary>A automação substitui a minha equipa?</summary><p>Não. Trata do volume: primeiras mensagens, qualificação e follow-up. As conversas que pedem uma pessoa passam para a sua equipa, com o resumo.</p></details>
+<details><summary>Quanto custa para uma empresa?</summary><p>Depende da equipa, do volume e do que já existe. A primeira conversa não tem custo e serve para perceber o que procura. O valor vem depois, por escrito.</p></details>
+<details><summary>Há garantia de resultados?</summary><p>Não. Ninguém honesto pode garantir vendas nem um número de leads. Garanto o método, o trabalho combinado e, no Kit, nas Aulas + Análise e no Acompanhamento 1:1, o reembolso dentro do prazo indicado em cada um.</p></details>
 </div>
 </section>
 
 <section id="duvidas">
 <div class="w">
-<h2>Ainda tem dúvidas?</h2>
-<p>Deixe o seu contacto e eu falo consigo pelo WhatsApp, sem compromisso. Seja sobre <span class="v26">as 3 sessões do Contacto ao Fecho</span><span class="v27">o Sistema + Análise</span> ou sobre o Acompanhamento 1:1.</p>
+<h2>Fale comigo</h2>
+<p>Diga-me o que procura e respondo-lhe pelo WhatsApp. Também pode <a id="wa-direto" href="#" target="_blank" rel="noopener" style="color:inherit">abrir já a conversa</a> ou escrever para <a href="mailto:contacto.academiadovendedor@gmail.com" style="color:inherit;display:inline-block;font-size:.94em">contacto.academiadovendedor@gmail.com</a>.</p>
 <form class="lead card" novalidate>
 <label>Nome<input name="nome" autocomplete="name" required></label>
 <label>Telemóvel ou e-mail<input name="contacto" autocomplete="tel" required></label>
-<label>Tenho interesse em<select name="interesse"><option id="op-oferta">Do Contacto ao Fecho (3 sessões)</option><option>Candidatura ao Acompanhamento 1:1</option><option>Mais informações</option></select></label>
-<label>A sua dúvida (opcional)<textarea name="duvida" rows="3"></textarea></label>
+<label>Tenho interesse em<select name="interesse"><option>Ainda não sei, quero ajuda a escolher</option><option>Kit de Conversas</option><option>Aulas + Análise</option><option>Acompanhamento 1:1</option><option>CRM com mentalidade de vendas</option><option>Automação com IA e mentalidade de vendas</option><option>SDRs e closers para a minha empresa</option></select></label>
+<label>O que procura (opcional)<textarea name="duvida" rows="3"></textarea></label>
 <button type="submit" class="cta">Quero falar consigo</button>
 <p class="lead-msg" role="status"></p>
 </form>
-</div>
-</section>
-
-<section id="comprar" class="final">
-<div class="w">
-<h2>Já sabe o que está a travar as suas vendas.</h2>
-<p>Tem solução, e é isso que vai começar a aprender, passo a passo, <span class="v26">em 3 sessões individuais comigo.</span><span class="v27">em 3 aulas e numa sessão individual comigo.</span></p>
-<p><strong><span class="v26">€147 até ao fim de 2026. Depois, €197.</span><span class="v27">€197, investimento único.</span><br>Garantia de 7 dias a contar <span class="v26">da 1.ª sessão</span><span class="v27">da compra</span>.</strong></p>
-<a class="cta" href="#comprar" id="checkout">Quero começar</a>
-<p class="pay"><span class="pay-como">Pagamento seguro pela Stripe: MB Way ou cartão</span></p>
-<p class="sub mg-q mg-hook" hidden>Ainda não tem a certeza?</p>
-<a class="cta cta-ghost mg-buy mg-hook" href="#" hidden>Comece pelo mini-guia · <span class="v26">€9,90</span><span class="v27">€12,90</span></a>
-<p class="ps">P.S. Se ainda não decidiu, pense nisto: quantos clientes deixaram de lhe responder só este mês? A garantia existe para que o risco de experimentar seja meu.</p>
 </div>
 </section>
 
@@ -489,8 +405,72 @@ html.y26 .v27,html:not(.y26) .v26{display:none!important}
 
 
 <script>
-["checkout","checkout-preco"].forEach(function(id){ var ck=document.getElementById(id); if(ck){ ck.href = OFERTA_2026 ? CHECKOUT_URL : (CHECKOUT_URL_197 || "https://wa.me/"+WHATSAPP_NUMERO+"?text="+encodeURIComponent("Olá João, quero entrar no Sistema + Análise (€197).")); } });
-if(!OFERTA_2026){ var op=document.getElementById("op-oferta"); if(op) op.textContent="Sistema + Análise (3 aulas + 1 sessão)"; if(!CHECKOUT_URL_197) [].forEach.call(document.querySelectorAll(".pay-como"),function(e){e.textContent="Inscrição pelo WhatsApp: confirmo consigo a data das aulas e envio o link de pagamento";}); }
+{
+const LINKS={kit:LINK_KIT,aulas:LINK_AULAS_197};
+// Até 31 de dezembro de 2026 mostra também o formato de 147 €. Desaparece sozinho a 1 de janeiro. Para testar: ?ver=2027
+const ATE31=Date.now()<Date.UTC(2027,0,1)&&!/[?&]ver=2027/.test(location.search);
+const WA=WHATSAPP_NUMERO,MAIL="contacto.academiadovendedor@gmail.com";
+const CONV="Começamos por uma conversa";
+// n nome · r resumo · f funcionalidades · c comparação [título, coluna habitual, linhas] · v preço · t título sem preço · d texto · b botão
+const O={
+kit:{p:"s",n:"Kit de Conversas",r:"Perguntas, follow-ups e respostas a objeções para cada fase da conversa de venda.",
+f:[["Abordagem","Passar do primeiro contacto à conversa sem apresentar logo o serviço."],["Perguntas de descoberta","Chegar à necessidade real do cliente antes de falar de valores."],["Tratamento de objeções","Respostas para «está caro», «vou pensar» e outras objeções frequentes."],["Follow-up e reativação","O que escrever a quem pediu o preço, adiou ou deixou de responder."],["Folha de diagnóstico e métricas","Registar cada conversa e ver em que fase se perde mais."]],
+c:["Já usa scripts?","Script comum",[["Diz o que escrever","Mostra o que perguntar e quando avançar"],["Igual para todos os clientes","Ajusta-se ao que cada pessoa responde"],["Acaba no envio do preço","Continua até haver uma decisão"]]],
+v:"€47",d:"PDF para aplicar já nas suas conversas. 15 dias de garantia. No Brasil, R$247.",b:"Quero o Kit"},
+aulas:{p:"s",n:"Aulas + Análise",r:"O método completo em 3 aulas gravadas e a análise individual de uma conversa sua.",
+f:[["Mentalidade de vendas","Consistência e critério, também nas semanas com menos resultados."],["Abordagem e perfis de cliente","Reconhecer o cliente direto, analítico, calmo ou emotivo e adaptar a conversa."],["Follow-up e fecho por acordos","Conduzir a decisão por passos, sem pressão."],["Análise individual de 60 minutos","Uma conversa sua, vista comigo online: a fase onde parou, porquê e o que corrigir."]],
+c:["Já fez formação em vendas?","Formação comum",[["Exemplos de outros","Uma conversa sua analisada"],["Técnicas soltas","Um processo, do contacto ao fecho"],["Termina na última aula","Termina com a correção a aplicar"]]],
+v:"€197",d:"As 3 aulas ficam disponíveis em janeiro de 2027, e a data confirma-se consigo antes de pagar. 7 dias de garantia desde a compra. Se comprou o Kit há menos de 30 dias, o valor dele é descontado.",b:"Quero as Aulas + Análise"},
+um:{p:"s",n:"Acompanhamento 1:1",r:"Três meses de trabalho sobre as suas conversas reais, com tarefas e métricas.",
+f:[["Sessões individuais online","Trabalhamos as oportunidades que tem em aberto."],["Uma tarefa por sessão","Aplicada nas suas vendas e revista na sessão seguinte."],["Análise escrita entre sessões","Correções às suas conversas sem esperar pela próxima sessão."],["Métricas por fase","Abordagens, respostas, propostas e vendas, para decidir o que corrigir primeiro."],["Aulas gravadas incluídas","O método fica consigo, e as sessões ficam para a prática."]],
+c:["Já conhece a teoria?","Mentoria comum",[["Conselhos gerais","Correção das suas conversas"],["Aplica sozinho","Cada tarefa é revista"],["Avalia-se por sensação","Avalia-se por métricas"]]],
+t:CONV,d:"Percebo o seu volume e os seus objetivos e digo-lhe se este é o passo certo. 7 dias de garantia desde a 1.ª sessão.",b:"Falar sobre o 1:1"},
+crm:{p:"e",n:"CRM com mentalidade de vendas",r:"A base do processo comercial: leads e clientes organizados por fase, com follow-ups e métricas.",
+f:[["Leads e clientes no mesmo lugar","Do primeiro contacto à venda seguinte, com o histórico de cada pessoa."],["Pipeline à medida","As fases reais da sua venda, com critérios claros para avançar."],["Qualificação obrigatória","Necessidade, prioridade e decisor registados antes da proposta."],["Follow-up programado","A equipa sabe a quem voltar, quando e com que motivo."],["Biblioteca comercial","Perguntas, mensagens e respostas a objeções do seu setor, em cada fase."],["Painel de conversão","Onde avançam e onde param as oportunidades, semana a semana."],["Formação da equipa","Com casos reais da empresa, para todos conduzirem bem a conversa."]],
+c:["Já tem um CRM?","CRM comum",[["Guarda contactos e valores","Conduz cada oportunidade até à decisão"],["Avisa que há uma lead","Indica o que fazer, quando e porquê"],["Mostra quanto se vendeu","Mostra em que fase se perde conversão"]]],
+t:CONV,d:"Percebo como a sua equipa vende hoje e onde está a oportunidade. Só depois apresento a solução e o valor.",b:"Falar sobre a minha empresa"},
+ia:{p:"e",n:"Automação com IA e mentalidade de vendas",r:"Para grandes volumes: aborda, qualifica, trata objeções e faz follow-up no tom da sua empresa.",
+f:[["Abordagem personalizada","Prepara a primeira mensagem com algo concreto sobre cada contacto. A sua equipa aprova antes do envio."],["Condução da conversa","Responde a quem chega e faz a pergunta certa a seguir, a qualquer hora."],["Qualificação antes do preço","Identifica a necessidade, a prioridade e quem decide antes de falar de valores."],["Objeções difíceis de contornar","Perante «vou pensar» ou «tenho de falar com o meu sócio», procura a razão real antes de responder."],["Follow-up com critério","Sabe quando voltar, com que motivo e quando parar, a partir do que a pessoa disse."],["Leitura do cliente","Ajusta o ritmo e a linguagem a quem é mais direto, analítico, calmo ou emotivo."],["Estilo à escolha","Consultivo, que percebe primeiro, ou comercial direto, que apresenta a oferta mais cedo."],["Passagem à equipa","Entrega a conversa no momento certo, com o resumo e o próximo passo."],["Ligação ao CRM","Cada conversa fica registada. Se já tem um CRM, vemos se serve. Se não tem, montamos a base."]],
+c:["Já tem um chatbot ou respostas automáticas?","Automação comum",[["Apresenta um menu","Percebe o caso e faz a pergunta seguinte"],["Envia a tabela de preços","Liga o valor à necessidade do cliente"],["Repete «ainda tem interesse?»","Volta com um motivo novo e relevante"],["Responde a perguntas","Conduz a conversa até ao próximo passo"]]],
+t:CONV,d:"Percebo como gera e acompanha leads hoje e o que a automação deve ou não fazer. Só depois apresento a solução e o valor.",b:"Falar sobre a minha empresa"},
+col:{p:"e",n:"SDRs e closers para a sua empresa",r:"Para vendas que pedem chamada, reunião e fecho: pessoas formadas no método e nos seus casos reais.",
+f:[["SDR","Prospeta, aborda, qualifica e marca reuniões com quem tem interesse real."],["Closer","Conduz a reunião, trata as objeções e fecha."],["Formação com os seus casos","A sua oferta, os seus clientes e as objeções que a empresa já ouve."],["Alguém da sua equipa ou alguém novo","Formamos uma pessoa da empresa ou trabalhamos com alguém preparado por nós."],["Acompanhamento no arranque","Revisão de conversas e métricas nas primeiras semanas."]],
+c:["Já pensou em recrutar?","Recrutamento comum",[["Entrega uma pessoa","A pessoa entra com processo e método"],["Aprende sozinha o negócio","Forma-se com casos da sua empresa"],["Avalia-se no fim do mês","Acompanha-se por métricas semanais"]]],
+t:CONV,d:"Percebo o que vende, a quem e com que volume. As condições ficam por escrito antes de começar.",b:"Falar sobre a minha empresa"}};
+// individuais: [prioridade, solução, leitura, alternativa, texto]  ·  empresas: [prioridade, solução, leitura, ligações]
+O.aulas.x=`<div class="cmp aul"><h3>O que está em cada aula</h3><details><summary>Aula 1: Mentalidade de Vendas</summary><ul><li>O “não” não é rejeição, é informação.</li><li>Vender de cabeça fria, mesmo sob pressão.</li><li>A rotina de quem fecha vendas.</li><li>O que fazer numa semana sem resultados.</li><li>Separar o esforço do resultado.</li><li>Como recuperar de um mau dia.</li></ul></details><details><summary>Aula 2: Abordagem</summary><ul><li>Perceber o cliente antes de falar com ele.</li><li>Uma primeira abordagem que não soe a mais um vendedor.</li><li>Quando é o cliente a escrever primeiro: como responder para perceber o que procura, em vez de despejar informação.</li><li>Abordagem por mensagem e por chamada: os 4 perfis de cliente, como reconhecer cada um e adaptar a conversa.</li><li>Qualificar: perceber se resolver isto é mesmo prioridade para o cliente agora, antes de investir tempo na conversa.</li><li>Os erros que fazem o cliente deixar de responder.</li><li>Abordar clientes em Portugal, particulares ou empresas: como decidem, que tom usar, o nível de formalidade e como lidar com a desconfiança inicial.</li></ul></details><details><summary>Aula 3: Follow-up e Fecho por Passos</summary><ul><li>A cadência de follow-up: quando, quantas vezes e o que dizer.</li><li>Perceber a necessidade real: a dor aparente e a dor real, com as 4 perguntas de descoberta</li><li>Mostrar o custo de continuar como está, com os números do próprio cliente</li><li>Apresentar a solução ligada ao que ele disse</li><li>Tratar as objeções: descobrir a objeção real, isolar a objeção ao preço e responder a «preciso de pensar»</li><li>Pedir a decisão sem pressão, deixando o cliente dizer por ele o valor que vê</li></ul></details></div>`;
+if(ATE31)O.aulas.e=`<p class="ate">Até 31 de dezembro ainda pode escolher o formato anterior, por 147 €: 3 sessões individuais ao vivo comigo, de 60 minutos, com gravação. 7 dias de garantia desde a 1.ª sessão. <a href="${CHECKOUT_147}" target="_blank" rel="noopener">Escolher as 3 sessões</a></p>`;
+const D={s:[
+["Transformar mais contactos em leads qualificadas","kit","A primeira mensagem decide se há conversa. Quando apresenta logo o serviço, soa a mais uma proposta. Quando parte de algo concreto sobre a pessoa, abre espaço para qualificar.","aulas","Prefere aprender o método completo, com uma conversa sua analisada?"],
+["Converter mais orçamentos em vendas","kit","Quem pergunta logo o preço está, muitas vezes, a testar a confiança. O que se percebe antes de dar o valor pesa tanto na decisão como o próprio valor.","um","Já envia muitos orçamentos todas as semanas?"],
+["Defender o preço sem recorrer a descontos","kit","«Está caro» pode querer dizer três coisas: acima do que a pessoa pode, acima do que planeava ou dúvida no valor. Cada uma pede uma resposta diferente.","aulas","Prefere aprender o método completo, com uma conversa sua analisada?"],
+["Perceber em que fase perco mais vendas","aulas","A objeção aparece no fim, mas costuma nascer antes. Um «vou pensar» aponta quase sempre para um passo que ficou por fazer.","um","Tem muitas conversas todas as semanas e quer revê-las com regularidade?"],
+["Fechar mais com as muitas conversas que já tenho","um","Quando já há volume, o ganho está em corrigir uma fase de cada vez, com conversas reais e métricas à frente.","aulas","Ainda tem poucas conversas por semana?"],
+["Ter acompanhamento para vender com regularidade","um","Um mês mais fraco começa muitas vezes semanas antes, quando a prospeção e os follow-ups abrandam porque há trabalho para entregar.","aulas","Prefere aprender ao seu ritmo?"]],
+e:[
+["Chegar a mais potenciais clientes e gerar leads qualificadas","ia","Mais abordagens só geram mais leads quando cada mensagem mostra que se percebeu a quem se está a escrever. É aí que a automação tem de ter critério de vendas.",[["crm","Quem responde fica registado, com a fase e o próximo passo."],["col","Quando a venda pede chamada ou reunião, entra uma pessoa preparada para a conduzir."]]],
+["Responder e qualificar todas as leads que recebemos","ia","Quando as leads chegam bem, crescer passa por responder a todas e qualificá-las com o mesmo critério, também nas horas de maior volume.",[["crm","Cada lead qualificada chega à equipa com o histórico e o próximo passo."],["col","Quando a lead pede chamada ou reunião, um closer conduz a conversa até ao fecho."]]],
+["Ter leads e clientes organizados num só lugar","crm","Quem já comprou e quem ainda está a decidir pedem conversas diferentes. Com o histórico, a fase e o próximo passo à vista, a equipa sabe o que dizer a cada um.",[["ia","Quando o volume cresce, a automação responde, qualifica e regista tudo no CRM."]]],
+["Dar seguimento a todas as propostas em aberto","crm","Uma proposta sem próximo passo nem data depende da memória de quem a enviou. Com os dois, continua em jogo até haver uma decisão.",[["ia","O CRM mostra a quem voltar. A automação pode enviar esse follow-up, com o motivo certo."]]],
+["Ter toda a equipa a vender com o mesmo método","crm","As equipas têm bons vendedores com formas próprias de vender. O crescimento vem de transformar o que resulta num processo que todos conseguem seguir.",[["ia","As mensagens automáticas seguem o mesmo método que a equipa."],["col","Quem entra de novo já começa a vender da mesma forma."]]],
+["Ter mais pessoas a encontrar clientes e a fechar","col","Um bom comercial produz mais cedo quando recebe processo, casos reais e acompanhamento desde o primeiro dia.",[["crm","Cada SDR e closer sabe com que leads falar, em que fase estão e o que fazer a seguir."],["ia","Trata do volume de primeiras respostas e deixa às pessoas as conversas que pedem uma pessoa."]]]]};
+const $=i=>document.getElementById(i);
+const conta=n=>{try{window.goatcounter&&window.goatcounter.count&&window.goatcounter.count({path:n,title:n,event:true})}catch(x){}};
+const msg=(k,pr)=>"Olá João, vim do site."+(pr?" A minha prioridade: "+pr.charAt(0).toLowerCase()+pr.slice(1)+".":"")+" Quero saber mais sobre: "+O[k].n+".";
+const corpo=(k,pr)=>{const o=O[k],m=encodeURIComponent(msg(k,pr)),h=LINKS[k]||"https://wa.me/"+WA+"?text="+m;
+return `<div class="sg"><dl>${o.f.map(x=>`<dt>${x[0]}</dt><dd>${x[1]}</dd>`).join("")}</dl><div class="val"><b${o.v?"":' class="t"'}>${o.v||o.t}</b><p>${o.d}</p><a class="cta" data-sol="${k}" href="${h}" target="_blank" rel="noopener">${o.b}</a>${o.e||""}<a class="mail" href="mailto:${MAIL}?subject=${encodeURIComponent(o.n)}&body=${m}">Ou por e-mail:<br>${MAIL}</a></div>${o.x||""}<div class="cmp"><h3>${o.c[0]} Veja a diferença</h3><table><thead><tr><th>${o.c[1]}</th><th>Com mentalidade de vendas</th></tr></thead><tbody>${o.c[2].map(x=>`<tr><td>${x[0]}</td><td>${x[1]}</td></tr>`).join("")}</tbody></table></div></div>`};
+for(const g of ["s","e"])$("l"+g).innerHTML=Object.keys(O).filter(k=>O[k].p===g).map(k=>`<details id="s-${k}"><summary><span><strong>${O[k].n}</strong><span>${O[k].r}</span></span></summary>${corpo(k)}</details>`).join("");
+const marca=(sel,b)=>document.querySelectorAll(sel).forEach(x=>x.setAttribute("aria-pressed",x===b));
+document.querySelectorAll(".q1").forEach(b=>b.addEventListener("click",()=>{marca(".q1",b);$("quiz").classList.add("ok");$("res").hidden=true;$("dif").hidden=false;const v=b.dataset.v;
+$("ops").innerHTML=D[v].map((d,i)=>`<button type="button" class="opt q2" id="d-${v}${i}" data-v="${v}" data-i="${i}" aria-pressed="false">${d[0]}</button>`).join("");$("dif").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth",block:"nearest"});}));
+$("ops").addEventListener("click",e=>{const b=e.target.closest(".q2");if(!b)return;marca(".q2",b);conta("prioridade-"+(b.dataset.v==="s"?"individual-":"empresa-")+(+b.dataset.i+1));const r=$("res"),[pr,k,ins,ak,at]=D[b.dataset.v][b.dataset.i];
+$("resw").innerHTML=`<p class="pri">${pr}</p><p class="ins">${ins}</p><h2>${O[k].n}</h2><p>${O[k].r}</p>${corpo(k,pr)}${Array.isArray(ak)?`<div class="lig"><h3>Trabalha em conjunto com</h3>${ak.map(x=>`<p><a href="#s-${x[0]}" data-abre="s-${x[0]}">${O[x[0]].n}</a><br>${x[1]}</p>`).join("")}</div>`:`<p class="alt">${at} <a href="#s-${ak}" data-abre="s-${ak}">Veja ${O[ak].n}</a></p>`}`;r.hidden=false;
+r.querySelectorAll("[data-abre]").forEach(a=>a.onclick=ev=>{ev.preventDefault();const d=$(ev.target.dataset.abre);d.open=true;d.scrollIntoView({block:"start"});});
+r.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth",block:"start"});});
+document.addEventListener("click",e=>{const a=e.target.closest&&e.target.closest("[data-sol]");if(a)conta("contacto-"+a.dataset.sol);});
+}
+</script>
+<script>
 (function(){var d=document.querySelector("dialog.lb");if(!d||!d.showModal)return;var bs=[].slice.call(document.querySelectorAll(".prints button")),c=0,im=d.querySelector("img"),tx=d.querySelector("p");
 function sh(i){c=(i+bs.length)%bs.length;var s=bs[c].querySelector("img");im.src=s.src;im.alt=s.alt;var f=bs[c].parentNode.querySelector("figcaption");tx.textContent=(c+1)+" / "+bs.length+" · "+f.querySelector("b").textContent+": "+f.lastChild.textContent;}
 bs.forEach(function(b,i){b.addEventListener("click",function(){sh(i);d.showModal();});});
@@ -503,9 +483,7 @@ if(!n||!c){m.textContent="Preencha o nome e o telemóvel ou e-mail.";return;}
 var t="Olá João, sou "+n+". Tenho interesse em: "+f.interesse.value+". O meu contacto: "+c+(f.duvida.value.trim()?". A minha dúvida: "+f.duvida.value.trim():"");
 if(WHATSAPP_NUMERO){window.open("https://wa.me/"+WHATSAPP_NUMERO+"?text="+encodeURIComponent(t),"_blank");m.textContent="Obrigado, "+n+". Vai abrir o WhatsApp com a sua mensagem pronta a enviar.";}
 else{m.textContent="[FALTA LIGAR O FORMULÁRIO: número de WhatsApp em WHATSAPP_NUMERO]";}});})();
-(function(){var el=document.getElementById("faltam");if(!el)return;var d=Math.ceil((new Date(2027,0,1)-new Date())/864e5);if(d>0)el.textContent=d===1?"Falta 1 dia.":"Faltam "+d+" dias.";})();
-if (MINIGUIA_URL) { [].forEach.call(document.querySelectorAll(".mg-buy"),function(a){a.href=MINIGUIA_URL;a.target="_blank";a.rel="noopener";}); [].forEach.call(document.querySelectorAll(".mg-hook"),function(e){e.hidden=false;}); }
-if (WHATSAPP_NUMERO) { var wa=document.getElementById("wa-direto"); if (wa) { wa.href="https://wa.me/"+WHATSAPP_NUMERO+"?text="+encodeURIComponent(OFERTA_2026?"Olá João, tenho uma dúvida sobre a mentoria Do Contacto ao Fecho.":"Olá João, tenho uma dúvida sobre o Sistema + Análise."); [].forEach.call(document.querySelectorAll(".wa-hook"),function(e){e.hidden=false;}); } }
+(function(){var b="https://wa.me/"+WHATSAPP_NUMERO+"?text=";document.getElementById("wa-direto").href=b+encodeURIComponent("Olá João, vim do site e quero falar sobre as minhas vendas.");})();
 (function(){
 try{
 var h=document.querySelector(".hero h1"),i=0;
@@ -520,8 +498,6 @@ document.querySelectorAll(".rv,.steps").forEach(function(e){io.observe(e);});
 var rm=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 function cu(el){var m=el.textContent.match(/^(\D*)(\d+)(.*)$/);if(!m||rm)return;var to=+m[2],t0=null;function st(t){if(!t0)t0=t;var p=Math.min((t-t0)/1200,1),v=Math.round(to*(1-Math.pow(1-p,3)));el.textContent=m[1]+v+m[3];if(p<1)requestAnimationFrame(st);}requestAnimationFrame(st);}
 document.querySelectorAll(".facts b").forEach(cu);
-var pb=document.querySelector(OFERTA_2026?".price b.v26":".price b.v27");
-new IntersectionObserver(function(es,o){if(es[0].isIntersecting){cu(pb);o.disconnect();}},{threshold:.6}).observe(pb);
 var pr=document.querySelector(".prog"),tk=false;
 function up(){var h=document.documentElement.scrollHeight-innerHeight;pr.style.transform="scaleX("+(h>0?Math.min(scrollY/h,1):0)+")";tk=false;}
 addEventListener("scroll",function(){if(!tk){tk=true;requestAnimationFrame(up);}},{passive:true});up();
@@ -533,7 +509,7 @@ Object.keys(ids).forEach(function(k){var el=document.getElementById(k);if(el)so.
 })();
 </script>
 <script>
-document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a");if(!a)return;var n=a.id==="checkout-preco"?"clique-comprar-preco":a.id==="checkout"?"clique-comprar-final":a.classList.contains("mg-buy")?"clique-miniguia":a.id==="wa-direto"?"clique-whatsapp":a.id==="b2b-bar"?"clique-empresas":"";if(n){try{if(window.goatcounter&&window.goatcounter.count){window.goatcounter.count({path:n,title:n,event:true});}}catch(x){}}});
+document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a");if(!a)return;var n=a.id==="checkout-preco"?"clique-comprar-preco":a.id==="wa-direto"?"clique-whatsapp":a.id==="b2b-bar"?"clique-empresas":"";if(n){try{if(window.goatcounter&&window.goatcounter.count){window.goatcounter.count({path:n,title:n,event:true});}}catch(x){}}});
 </script>
 </body>
 </html>
