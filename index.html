@@ -308,6 +308,16 @@ legend{font:700 1.12rem Sora,system-ui,sans-serif;padding:0;margin-bottom:.7rem;
 
 .val .esc{margin:1rem 0 .7rem;font:700 1rem Sora,system-ui,sans-serif}.val .cta+.cta{margin-top:.7rem}.val .cta-alt{color:#fff}
 </style>
+<script>
+// Contagem sem cookies nem dados pessoais. A origem vem dos links curtos (ficheiro _redirects: /bio, /story, /kit...) ou de ?ref=nome.
+(function(){var u=new URLSearchParams(location.search),r=(u.get("ref")||"").toLowerCase();if(!/^[a-z0-9-]{1,30}$/.test(r))r="";
+if(r){u.delete("ref");var q=u.toString();try{history.replaceState(null,"",location.pathname+(q?"?"+q:"")+location.hash);}catch(x){}}
+window.goatcounter={path:function(){return location.pathname.replace(/index(\.html)?$/,"")||"/";}};if(r)window.goatcounter.referrer=r;
+var s="&sck=site"+(r?"-"+r:"");LINK_KIT_PT+=s;LINK_KIT_BR+=s; // a Hotmart mostra este nome na origem da venda
+window.conta=function(n,t,k){k=k||0;try{var g=window.goatcounter;if(g&&g.count)g.count({path:n,title:t||n,event:true});else if(k<40)setTimeout(function(){window.conta(n,t,k+1);},300);}catch(x){}};
+window.etapa=function(n){window.conta(["","","etapa-2-respondeu","etapa-3-viu-solucao","etapa-4-contacto-ou-compra"][n],["","","Etapa 2: respondeu à pergunta 1","Etapa 3: viu uma solução","Etapa 4: clicou para falar ou comprar"][n]);};
+})();
+</script>
 <script data-goatcounter="https://academiadovendedor.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </head>
 <body>
@@ -474,20 +484,23 @@ i:'<circle cx="8" cy="9" r="3.2"/><circle cx="16.5" cy="9" r="3.2"/><path d="M2 
 {g:"mais-pessoas",t:"Ter mais pessoas a vender",s:"Alguém para marcar reuniões (SDR) ou para fechar (closer).",k:"col",n:"Um bom comercial produz mais cedo quando recebe processo, casos reais e acompanhamento desde o primeiro dia.",a:[["crm","Cada SDR e closer sabe com que leads falar, em que fase estão e o que fazer a seguir."],["ia","Trata do volume de primeiras respostas e deixa às pessoas as conversas que pedem uma pessoa."]],
 i:'<circle cx="9.5" cy="8" r="4"/><path d="M2.5 21c.6-4.4 3.3-7 7-7 2.2 0 4 .8 5.3 2.400M19 14.500v7M15.5 18h7"/>'}]};
 const $=i=>document.getElementById(i);
-const conta=n=>{try{window.goatcounter&&window.goatcounter.count&&window.goatcounter.count({path:n,title:n,event:true})}catch(x){}};
 const msg=(k,pr)=>"Olá João, vim do site."+(pr?" A minha prioridade: "+pr.charAt(0).toLowerCase()+pr.slice(1)+".":"")+" Quero saber mais sobre: "+O[k].n+".";
 const corpo=(k,pr)=>{const o=O[k],m=encodeURIComponent(msg(k,pr)),h=LINKS[k]||"https://wa.me/"+WA+"?text="+m;
 return `<p class="ind"><b>Indicado para:</b> ${o.i}</p><div class="sg"><dl>${o.f.map(x=>`<dt>${x[0]}</dt><dd>${x[1]}</dd>`).join("")}</dl><div class="val"><b${o.v?"":' class="t"'}>${o.v||o.t}</b><p>${o.d}</p>${k==="kit"?`<p class="esc">Onde estão os seus clientes?</p><a class="cta" data-sol="kit-portugal" href="${LINK_KIT_PT}" target="_blank" rel="noopener">Quero o Kit Portugal</a><a class="cta cta-alt" data-sol="kit-brasil" href="${LINK_KIT_BR}" target="_blank" rel="noopener">Quero o Kit Brasil</a><a class="mail" data-sol="kit-duvidas" href="${h}" target="_blank" rel="noopener">Tem dúvidas? Fale comigo no WhatsApp</a>`:`<a class="cta" data-sol="${k}" href="${h}" target="_blank" rel="noopener">${o.b}</a>`}${o.e||""}<a class="mail" href="mailto:${MAIL}?subject=${encodeURIComponent(o.n)}&body=${m}">Ou por e-mail:<br>${MAIL}</a></div>${o.x||""}<div class="cmp"><h3>${o.c[0]} Veja a diferença</h3><table><thead><tr><th>${o.c[1]}</th><th>Com mentalidade de vendas</th></tr></thead><tbody>${o.c[2].map(x=>`<tr><td>${x[0]}</td><td>${x[1]}</td></tr>`).join("")}</tbody></table></div></div>`};
 for(const g of ["s","e"])$("l"+g).innerHTML=Object.keys(O).filter(k=>O[k].p===g).map(k=>`<details id="s-${k}"><summary><span><strong>${O[k].n}</strong><span>${O[k].r}</span></span></summary>${corpo(k)}</details>`).join("");
 const marca=(sel,b)=>document.querySelectorAll(sel).forEach(x=>x.setAttribute("aria-pressed",x===b));
-document.querySelectorAll(".q1").forEach(b=>b.addEventListener("click",()=>{marca(".q1",b);$("quiz").classList.add("ok");$("res").hidden=true;$("dif").hidden=false;const v=b.dataset.v;$("nen-t").textContent=v==="e"?"Quer melhorar outra área da empresa?":"Nenhuma destas?";$("nen-a").textContent=v==="e"?"Diga-me qual e mostro-lhe onde a IA pode ajudar":"Diga-me o que procura";$("nen-a").dataset.v=v;
+document.querySelectorAll(".q1").forEach(b=>b.addEventListener("click",()=>{marca(".q1",b);etapa(2);conta("pergunta1-"+(b.dataset.v==="e"?"empresa":"sozinho"),"Pergunta 1: "+(b.dataset.v==="e"?"tem empresa ou equipa":"vende sozinho"));$("quiz").classList.add("ok");$("res").hidden=true;$("dif").hidden=false;const v=b.dataset.v;$("nen-t").textContent=v==="e"?"Quer melhorar outra área da empresa?":"Nenhuma destas?";$("nen-a").textContent=v==="e"?"Diga-me qual e mostro-lhe onde a IA pode ajudar":"Diga-me o que procura";$("nen-a").dataset.v=v;
 $("ops").className="ops "+(v==="e"?"cinco":"quat");$("ops").innerHTML=D[v].map((d,i)=>`<button type="button" class="opt q2" id="d-${v}${i}" data-v="${v}" data-i="${i}" aria-pressed="false"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${d.i}</svg><span><b>${d.t}</b><small>${d.s}</small></span></button>`).join("");$("dif").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth",block:"nearest"});}));
-$("nen-a").addEventListener("click",e=>{const q=document.querySelector('select[name="interesse"]');q.value=e.currentTarget.dataset.v==="e"?"Melhorar outra área da empresa com IA":"Ainda não sei, quero ajuda a escolher"});
-$("ops").addEventListener("click",e=>{const b=e.target.closest(".q2");if(!b)return;marca(".q2",b);const {g,t:pr,k,n:ins,a:ak,x:at}=D[b.dataset.v][b.dataset.i],r=$("res");conta("prioridade-"+(b.dataset.v==="s"?"individual-":"empresa-")+g);
+$("nen-a").addEventListener("click",e=>{conta("pergunta2-nenhuma-"+(e.currentTarget.dataset.v==="e"?"empresa":"sozinho"),"Pergunta 2: nenhuma destas ("+(e.currentTarget.dataset.v==="e"?"empresa":"sozinho")+")");const q=document.querySelector('select[name="interesse"]');q.value=e.currentTarget.dataset.v==="e"?"Melhorar outra área da empresa com IA":"Ainda não sei, quero ajuda a escolher"});
+$("ops").addEventListener("click",e=>{const b=e.target.closest(".q2");if(!b)return;marca(".q2",b);const {g,t:pr,k,n:ins,a:ak,x:at}=D[b.dataset.v][b.dataset.i],r=$("res");etapa(3);conta("prioridade-"+(b.dataset.v==="s"?"individual-":"empresa-")+g,"Pergunta 2: "+pr+(b.dataset.v==="s"?" (sozinho)":" (empresa)"));
 $("resw").innerHTML=`<p class="pri">${pr}</p><p class="ins">${ins}</p><h2>${O[k].n}</h2><p>${O[k].r}</p>${corpo(k,pr)}${Array.isArray(ak)?`<div class="lig"><h3>Trabalha em conjunto com</h3>${ak.map(x=>`<p><a href="#s-${x[0]}" data-abre="s-${x[0]}">${O[x[0]].n}</a><br>${x[1]}</p>`).join("")}</div>`:`<p class="alt">${at} <a href="#s-${ak}" data-abre="s-${ak}">Veja ${O[ak].n}</a></p>`}`;r.hidden=false;
 r.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth",block:"start"});});
 document.addEventListener("click",e=>{const a=e.target.closest&&e.target.closest("[data-abre]");if(!a)return;e.preventDefault();const d=$(a.dataset.abre);d.open=true;d.scrollIntoView({block:"start"});});
-document.addEventListener("click",e=>{const a=e.target.closest&&e.target.closest("[data-sol]");if(a)conta("contacto-"+a.dataset.sol);});
+document.addEventListener("click",e=>{const a=e.target.closest&&e.target.closest("[data-sol]");if(a){etapa(4);conta("contacto-"+a.dataset.sol,"Botão: "+a.textContent.trim()+" ("+a.dataset.sol+")");}});
+document.querySelectorAll('details[id^="s-"]').forEach(d=>d.addEventListener("toggle",()=>{if(d.open){etapa(3);conta("abriu-"+d.id.slice(2),"Abriu a solução: "+O[d.id.slice(2)].n);}}));
+// link direto para uma solução (#s-kit, #s-crm...): abre-a logo
+const abreLink=()=>{const m=/^#s-(kit|aulas|um|crm|ia|col)$/.exec(location.hash);if(!m)return;const d=$("s-"+m[1]);d.open=true;d.scrollIntoView({behavior:"auto",block:"start"});};
+abreLink();addEventListener("load",abreLink);addEventListener("hashchange",abreLink);
 }
 </script>
 <script>
@@ -501,7 +514,7 @@ d.addEventListener("keydown",function(e){if(e.key==="ArrowLeft")sh(c-1);if(e.key
 f.addEventListener("submit",function(e){e.preventDefault();var n=f.nome.value.trim(),c=f.contacto.value.trim();
 if(!n||!c){m.textContent="Preencha o nome e o telemóvel ou e-mail.";return;}
 var t="Olá João, sou "+n+". Tenho interesse em: "+f.interesse.value+". O meu contacto: "+c+(f.duvida.value.trim()?". A minha dúvida: "+f.duvida.value.trim():"");
-if(WHATSAPP_NUMERO){window.open("https://wa.me/"+WHATSAPP_NUMERO+"?text="+encodeURIComponent(t),"_blank");m.textContent="Obrigado, "+n+". Vai abrir o WhatsApp com a sua mensagem pronta a enviar.";}
+etapa(4);conta("formulario-enviado","Formulário: "+f.interesse.value);if(WHATSAPP_NUMERO){window.open("https://wa.me/"+WHATSAPP_NUMERO+"?text="+encodeURIComponent(t),"_blank");m.textContent="Obrigado, "+n+". Vai abrir o WhatsApp com a sua mensagem pronta a enviar.";}
 else{m.textContent="[FALTA LIGAR O FORMULÁRIO: número de WhatsApp em WHATSAPP_NUMERO]";}});})();
 (function(){var b="https://wa.me/"+WHATSAPP_NUMERO+"?text=";document.getElementById("wa-direto").href=b+encodeURIComponent("Olá João, vim do site e quero falar sobre as minhas vendas.");})();
 (function(){
@@ -529,7 +542,14 @@ Object.keys(ids).forEach(function(k){var el=document.getElementById(k);if(el)so.
 })();
 </script>
 <script>
-document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a");if(!a)return;var n=a.id==="checkout-preco"?"clique-comprar-preco":a.id==="wa-direto"?"clique-whatsapp":a.id==="b2b-bar"?"clique-empresas":"";if(n){try{if(window.goatcounter&&window.goatcounter.count){window.goatcounter.count({path:n,title:n,event:true});}}catch(x){}}});
+document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a");if(!a||a.dataset.sol)return;var h=a.getAttribute("href")||"",f=!!a.closest("footer");
+if(a.id==="b2b-bar")conta("clique-empresas","Faixa do topo: empresas");
+else if(a.classList.contains("nav-cta"))conta("clique-encontrar-solucao","Botão do menu: encontrar solução");
+else if(h.indexOf("https://buy.stripe.com")===0){etapa(4);conta("contacto-3-sessoes","Botão: 3 sessões por 147 €");}
+else if(h.indexOf("https://wa.me")===0){etapa(4);conta(f?"clique-whatsapp-rodape":"clique-whatsapp",f?"WhatsApp no rodapé":"WhatsApp: abrir já a conversa");}
+else if(h.indexOf("mailto:")===0){etapa(4);conta("clique-email","E-mail");}
+else if(h.indexOf("instagram.com")>0)conta("clique-instagram","Instagram no rodapé");
+else if(h==="#conversas")conta("clique-caso-real","Foi ver o caso real");});
 </script>
 </body>
 </html>
