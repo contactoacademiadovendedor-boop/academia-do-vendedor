@@ -23,6 +23,7 @@
 var LINK_KIT_PT = "https://pay.hotmart.com/M109113989H?off=mm1xy282"; // Hotmart, Kit Portugal
 var LINK_KIT_BR = "https://pay.hotmart.com/L109114274T?off=5h4ozzdl"; // Hotmart, Kit Brasil
 var LINK_AULAS_197 = "";
+var CHAVE_CONTACTO = "2f0d4d17-17c0-4339-81a3-23aee073f563"; // Web3Forms: chave pública, só serve para enviar para o e-mail da Academia. Vazia = o campo não aparece
 
 var CHECKOUT_147 = "https://buy.stripe.com/4gMfZ9fXbaF4fOw3Sh4ow00"; // só até 31 de dezembro de 2026
 // Número de WhatsApp para a candidatura à mentoria individual (só dígitos, com 351). Ex.: "351912345678"
@@ -306,6 +307,7 @@ legend{font:700 1.12rem Sora,system-ui,sans-serif;padding:0;margin-bottom:.7rem;
 .ind{margin:.4rem 0 1.4rem}.ind b{color:var(--acc)}
 .dif dt a{color:var(--acc);text-underline-offset:4px}
 
+.dx{margin:1.3rem 0 0;padding-top:1.1rem;border-top:1px solid rgba(255,255,255,.18)}.dx label{display:block;font:700 1rem/1.35 Sora,system-ui,sans-serif;margin-bottom:.6rem;color:#fff}.dx-l{display:flex;gap:.5rem}.dx-l input{flex:1;min-width:0;font:inherit;color:#fff;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.4);border-radius:10px;padding:.75rem .8rem}.dx-l input::placeholder{color:#B9C6EE;opacity:1}.dx-l input:focus-visible,.dx button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}.dx button{font:700 1rem Sora,system-ui,sans-serif;color:#fff;background:none;border:2px solid var(--acc);border-radius:10px;padding:.7rem 1rem;cursor:pointer}.dx button[disabled]{opacity:.6;cursor:default}.dx p{margin:.55rem 0 0;font-size:.88rem;color:#B9C6EE}.dx p a{color:inherit}.dx .dx-m{color:#fff;font-weight:700;font-size:.95rem}.dx .dx-m:empty{display:none}.dx-b{display:none!important}
 .val .esc{margin:1rem 0 .7rem;font:700 1rem Sora,system-ui,sans-serif}.val .cta+.cta{margin-top:.7rem}.val .cta-alt{color:#fff}
 </style>
 <script>
@@ -486,7 +488,7 @@ i:'<circle cx="9.5" cy="8" r="4"/><path d="M2.5 21c.6-4.4 3.3-7 7-7 2.2 0 4 .8 5
 const $=i=>document.getElementById(i);
 const msg=(k,pr)=>"Olá João, vim do site."+(pr?" A minha prioridade: "+pr.charAt(0).toLowerCase()+pr.slice(1)+".":"")+" Quero saber mais sobre: "+O[k].n+".";
 const corpo=(k,pr)=>{const o=O[k],m=encodeURIComponent(msg(k,pr)),h=LINKS[k]||"https://wa.me/"+WA+"?text="+m;
-return `<p class="ind"><b>Indicado para:</b> ${o.i}</p><div class="sg"><dl>${o.f.map(x=>`<dt>${x[0]}</dt><dd>${x[1]}</dd>`).join("")}</dl><div class="val"><b${o.v?"":' class="t"'}>${o.v||o.t}</b><p>${o.d}</p>${k==="kit"?`<p class="esc">Onde estão os seus clientes?</p><a class="cta" data-sol="kit-portugal" href="${LINK_KIT_PT}" target="_blank" rel="noopener">Quero o Kit Portugal</a><a class="cta cta-alt" data-sol="kit-brasil" href="${LINK_KIT_BR}" target="_blank" rel="noopener">Quero o Kit Brasil</a><a class="mail" data-sol="kit-duvidas" href="${h}" target="_blank" rel="noopener">Tem dúvidas? Fale comigo no WhatsApp</a>`:`<a class="cta" data-sol="${k}" href="${h}" target="_blank" rel="noopener">${o.b}</a>`}${o.e||""}<a class="mail" href="mailto:${MAIL}?subject=${encodeURIComponent(o.n)}&body=${m}">Ou por e-mail:<br>${MAIL}</a></div>${o.x||""}<div class="cmp"><h3>${o.c[0]} Veja a diferença</h3><table><thead><tr><th>${o.c[1]}</th><th>Com mentalidade de vendas</th></tr></thead><tbody>${o.c[2].map(x=>`<tr><td>${x[0]}</td><td>${x[1]}</td></tr>`).join("")}</tbody></table></div></div>`};
+return `<p class="ind"><b>Indicado para:</b> ${o.i}</p><div class="sg"><dl>${o.f.map(x=>`<dt>${x[0]}</dt><dd>${x[1]}</dd>`).join("")}</dl><div class="val"><b${o.v?"":' class="t"'}>${o.v||o.t}</b><p>${o.d}</p>${k==="kit"?`<p class="esc">Onde estão os seus clientes?</p><a class="cta" data-sol="kit-portugal" href="${LINK_KIT_PT}" target="_blank" rel="noopener">Quero o Kit Portugal</a><a class="cta cta-alt" data-sol="kit-brasil" href="${LINK_KIT_BR}" target="_blank" rel="noopener">Quero o Kit Brasil</a><a class="mail" data-sol="kit-duvidas" href="${h}" target="_blank" rel="noopener">Tem dúvidas? Fale comigo no WhatsApp</a>`:`<a class="cta" data-sol="${k}" href="${h}" target="_blank" rel="noopener">${o.b}</a>`}${o.e||""}${pr&&CHAVE_CONTACTO?`<form class="dx" novalidate data-k="${k}"><label for="dx-c">Prefere que seja eu a escrever-lhe? Deixe o seu WhatsApp ou Instagram.</label><div class="dx-l"><input id="dx-c" name="contacto" placeholder="Número ou @conta" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="60" aria-describedby="dx-n"><button type="submit">Enviar</button></div><input class="dx-b" type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true"><p class="dx-m" role="status"></p><p id="dx-n">Uso-o só para responder a este pedido. <a href="privacidade.html">Privacidade</a></p></form>`:`<a class="mail" href="mailto:${MAIL}?subject=${encodeURIComponent(o.n)}&body=${m}">Ou por e-mail:<br>${MAIL}</a>`}</div>${o.x||""}<div class="cmp"><h3>${o.c[0]} Veja a diferença</h3><table><thead><tr><th>${o.c[1]}</th><th>Com mentalidade de vendas</th></tr></thead><tbody>${o.c[2].map(x=>`<tr><td>${x[0]}</td><td>${x[1]}</td></tr>`).join("")}</tbody></table></div></div>`};
 for(const g of ["s","e"])$("l"+g).innerHTML=Object.keys(O).filter(k=>O[k].p===g).map(k=>`<details id="s-${k}"><summary><span><strong>${O[k].n}</strong><span>${O[k].r}</span></span></summary>${corpo(k)}</details>`).join("");
 const marca=(sel,b)=>document.querySelectorAll(sel).forEach(x=>x.setAttribute("aria-pressed",x===b));
 document.querySelectorAll(".q1").forEach(b=>b.addEventListener("click",()=>{marca(".q1",b);etapa(2);conta("pergunta1-"+(b.dataset.v==="e"?"empresa":"sozinho"),"Pergunta 1: "+(b.dataset.v==="e"?"tem empresa ou equipa":"vende sozinho"));$("quiz").classList.add("ok");$("res").hidden=true;$("dif").hidden=false;const v=b.dataset.v;$("nen-t").textContent=v==="e"?"Quer melhorar outra área da empresa?":"Nenhuma destas?";$("nen-a").textContent=v==="e"?"Diga-me qual e mostro-lhe onde a IA pode ajudar":"Diga-me o que procura";$("nen-a").dataset.v=v;
@@ -498,6 +500,20 @@ r.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion:reduce)").matches
 document.addEventListener("click",e=>{const a=e.target.closest&&e.target.closest("[data-abre]");if(!a)return;e.preventDefault();const d=$(a.dataset.abre);d.open=true;d.scrollIntoView({block:"start"});});
 document.addEventListener("click",e=>{const a=e.target.closest&&e.target.closest("[data-sol]");if(a){etapa(4);conta("contacto-"+a.dataset.sol,"Botão: "+a.textContent.trim()+" ("+a.dataset.sol+")");}});
 document.querySelectorAll('details[id^="s-"]').forEach(d=>d.addEventListener("toggle",()=>{if(d.open){etapa(3);conta("abriu-"+d.id.slice(2),"Abriu a solução: "+O[d.id.slice(2)].n);}}));
+// contacto deixado depois das duas perguntas: chega por e-mail (Web3Forms), com o que a pessoa escolheu
+const lerContacto=v=>{v=v.trim();const n=v.replace(/[^\d]/g,"");
+if(/^[+(\d][\d\s().\-]*$/.test(v)&&n.length>=9&&n.length<=15){const w=/^(\+|00)/.test(v)?n.replace(/^00/,""):n.length===9?"351"+n:n.length<=11?"55"+n:n;return{c:v,l:"https://wa.me/"+w};}
+const h=v.replace(/^(https?:\/\/)?(www\.)?instagram\.com\//i,"").replace(/^@/,"").replace(/[/?].*$/,"");
+return /^(?=.*[a-z])[a-z0-9._]{2,30}$/i.test(h)?{c:"@"+h,l:"https://www.instagram.com/"+h+"/"}:null;};
+$("resw").addEventListener("submit",async e=>{const f=e.target;if(!f.classList.contains("dx"))return;e.preventDefault();
+const av=f.querySelector(".dx-m"),bt=f.querySelector("button"),q=lerContacto(f.contacto.value);
+if(!q){av.textContent="Escreva um número com 9 ou mais algarismos, ou a sua conta, por exemplo @nome.";f.contacto.focus();return;}
+const pr=$("resw").querySelector(".pri").textContent,s=document.querySelector('.q1[aria-pressed="true"]').dataset.v==="s",k=f.dataset.k;
+bt.disabled=true;av.textContent="A enviar…";const p=new AbortController(),t=setTimeout(()=>p.abort(),12000);let ok=false;
+try{const r=await fetch("https://api.web3forms.com/submit",{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},signal:p.signal,body:JSON.stringify({access_key:CHAVE_CONTACTO,botcheck:f.botcheck.checked,from_name:"Site da Academia",subject:"Site: "+q.c+" · "+O[k].n,"Contacto":q.c,"Abrir conversa":q.l,"Vende":s?"Sozinho":"Empresa ou equipa","Prioridade":pr,"Solução que viu":O[k].n,"Veio de":(window.goatcounter&&window.goatcounter.referrer)||document.referrer||"link direto"})});ok=r.ok&&(await r.json()).success===true;}catch(x){}
+clearTimeout(t);
+if(ok){etapa(4);conta("contacto-deixado-"+k,"Deixou o contacto: "+O[k].n);f.innerHTML='<p class="dx-m" role="status" tabindex="-1">Obrigado. Já tenho o seu contacto, e sou eu que lhe escrevo.</p>';f.firstChild.focus();}
+else{bt.disabled=false;av.textContent="Não foi possível enviar. Carregue no botão em cima para falar comigo pelo WhatsApp.";}});
 // link direto para uma solução (#s-kit, #s-crm...): abre-a logo
 const abreLink=()=>{const m=/^#s-(kit|aulas|um|crm|ia|col)$/.exec(location.hash);if(!m)return;const d=$("s-"+m[1]);d.open=true;d.scrollIntoView({behavior:"auto",block:"start"});};
 abreLink();addEventListener("load",abreLink);addEventListener("hashchange",abreLink);
