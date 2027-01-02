@@ -262,6 +262,14 @@ legend{font:700 1.12rem Sora,system-ui,sans-serif;padding:0;margin-bottom:.7rem;
 @media(min-width:861px){#problema .w,#conversas .w,#diferente .w{max-width:900px}.caso{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:2.5rem;align-items:center}}
 .caso .prints{margin-top:1.4rem;padding-bottom:.4rem}
 .aul details{border-top:1px solid #2B3B6B;border-bottom:0;padding:0}.aul details:last-child{border-bottom:1px solid #2B3B6B}.aul summary{font-size:1rem;padding:.8rem 0;display:flex}.aul ul{margin:0 0 1rem;padding-left:1.2rem;color:#C9D3EE}
+.kd .kd-n{color:#C9D3EE;font-size:.97rem;margin:.1rem 0 .9rem}
+.kd-l{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}
+.kd-l figure{margin:0}.kd-l button{display:block;width:100%;padding:0;border:1px solid #2B3B6B;border-radius:10px;overflow:hidden;background:#fff;cursor:zoom-in}
+.kd-l button:hover{border-color:var(--acc)}.kd-l button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.kd-l img{display:block;width:100%;height:auto}.kd-l figcaption{font-size:.9rem;line-height:1.4;color:var(--mut);margin-top:.5rem}.kd-l figcaption b{display:block;color:var(--fg)}
+@media(max-width:700px){.kd-l{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:.8rem;padding-bottom:.6rem;scrollbar-width:thin}.kd-l figure{flex:0 0 72%;scroll-snap-align:start}}
+dialog.kd-d{max-width:min(96vw,780px)}.kd-v{overflow:auto;max-height:76vh;border-radius:12px;background:#fff;-webkit-overflow-scrolling:touch}.kd-v:focus-visible{outline:3px solid var(--acc)}
+dialog.kd-d .kd-v img{width:100%;min-width:600px;max-height:none;border-radius:0;background:#fff}.kd-a{display:none}@media(max-width:700px){.kd-a{display:inline}}
 .hero h1{font-size:clamp(1.95rem,6vw,3rem)}
 
 .hero .hero-grid{display:grid!important;grid-template-columns:minmax(0,1fr);grid-template-areas:"txt" "quiz" "sub"!important;gap:1.4rem}
@@ -391,6 +399,7 @@ window.etapa=function(n){window.conta(["","","etapa-2-respondeu","etapa-3-viu-so
 <p>Sou o João Costa, sou português e vendo por mensagem, por chamada e em reuniões. Conheço por dentro como as empresas em Portugal decidem: quem responde, quem ignora e porquê.</p>
 <p>Vendo os meus próprios serviços a empresas portuguesas, de oficinas a clínicas. Criei este método para quem quer vender mais e conduzir melhor as conversas com os clientes.</p>
 <dialog class="lb" aria-label="Captura ampliada"><img alt=""><p></p><div class="lb-nav"><button type="button" class="pv">‹ Anterior</button><button type="button" class="x">Fechar</button><button type="button" class="nx">Seguinte ›</button></div></dialog>
+<dialog class="lb kd-d" aria-label="Página do Kit ampliada"><div class="kd-v" tabindex="0"><img alt=""></div><p></p><div class="lb-nav"><button type="button" class="pv">‹ Anterior</button><button type="button" class="x">Fechar</button><button type="button" class="nx">Seguinte ›</button></div></dialog>
 </div>
 </section>
 
@@ -463,6 +472,9 @@ f:[["SDR","Prospeta, aborda, qualifica e marca reuniões com quem tem interesse 
 c:["Já pensou em recrutar?","Recrutamento comum",[["Entrega uma pessoa","A pessoa entra com processo e método"],["Aprende sozinha o negócio","Forma-se com casos da sua empresa"],["Avalia-se no fim do mês","Acompanha-se por métricas semanais"]]],
 t:CONV,d:"Percebo o que vende, a quem e com que volume. As condições ficam por escrito antes de começar.",b:"Falar sobre a minha empresa"}};
 // prioridades: g nome na contagem · t título · s explicação · k solução · n leitura · a ligações ou alternativa · x texto da alternativa · i ícone
+// páginas reais do Kit: na 5 e na 7 a metade de baixo já vai esbatida dentro da própria imagem
+const KP=[[5,"As 10 perguntas de diagnóstico","Chegar à dor real e perceber se é prioridade."],[7,"Respostas às objeções","O que responder a «é caro», «preciso de pensar» e outras."],[9,"Folha de diagnóstico","Para preencher em cada conversa e ver onde param."]];
+O.kit.x=`<div class="cmp kd"><h3>Veja o Kit por dentro</h3><p class="kd-n">Páginas reais do Kit Portugal. Carregue para ampliar. Nas perguntas e nas objeções mostro metade da página.</p><div class="kd-l">${KP.map(x=>`<figure><button type="button" data-kp="${x[0]}" aria-label="Ampliar: ${x[1]}"><img src="img/kit-p${x[0]}-mini.webp" width="560" height="730" loading="lazy" alt="Página ${x[0]} do Kit: ${x[1]}"></button><figcaption><b>${x[1]}</b>${x[2]}</figcaption></figure>`).join("")}</div></div>`;
 O.aulas.x=`<div class="cmp aul"><h3>O que está em cada aula</h3><details><summary>Aula 1: Mentalidade de Vendas</summary><ul><li>O “não” não é rejeição, é informação.</li><li>Vender de cabeça fria, mesmo sob pressão.</li><li>A rotina de quem fecha vendas.</li><li>O que fazer numa semana sem resultados.</li><li>Separar o esforço do resultado.</li><li>Como recuperar de um mau dia.</li></ul></details><details><summary>Aula 2: Abordagem</summary><ul><li>Perceber o cliente antes de falar com ele.</li><li>Uma primeira abordagem que não soe a mais um vendedor.</li><li>Quando é o cliente a escrever primeiro: como responder para perceber o que procura, em vez de despejar informação.</li><li>Abordagem por mensagem e por chamada: os 4 perfis de cliente, como reconhecer cada um e adaptar a conversa.</li><li>Qualificar: perceber se resolver isto é mesmo prioridade para o cliente agora, antes de investir tempo na conversa.</li><li>Os erros que fazem o cliente deixar de responder.</li><li>Abordar clientes em Portugal, particulares ou empresas: como decidem, que tom usar, o nível de formalidade e como lidar com a desconfiança inicial.</li></ul></details><details><summary>Aula 3: Follow-up e Fecho por Passos</summary><ul><li>A cadência de follow-up: quando, quantas vezes e o que dizer.</li><li>Perceber a necessidade real: a dor aparente e a dor real, com as 4 perguntas de descoberta</li><li>Mostrar o custo de continuar como está, com os números do próprio cliente</li><li>Apresentar a solução ligada ao que ele disse</li><li>Tratar as objeções: descobrir a objeção real, isolar a objeção ao preço e responder a «preciso de pensar»</li><li>Pedir a decisão sem pressão, deixando o cliente dizer por ele o valor que vê</li></ul></details></div>`;
 if(ATE31)O.aulas.e=`<p class="ate">Até 31 de dezembro ainda pode escolher o formato anterior, por 147 €: 3 sessões individuais ao vivo comigo, de 60 minutos, com gravação. 7 dias de garantia desde a 1.ª sessão. <a href="${CHECKOUT_147}" target="_blank" rel="noopener">Escolher as 3 sessões</a></p>`;
 const D={s:[
@@ -500,6 +512,11 @@ r.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion:reduce)").matches
 document.addEventListener("click",e=>{const a=e.target.closest&&e.target.closest("[data-abre]");if(!a)return;e.preventDefault();const d=$(a.dataset.abre);d.open=true;d.scrollIntoView({block:"start"});});
 document.addEventListener("click",e=>{const a=e.target.closest&&e.target.closest("[data-sol]");if(a){etapa(4);conta("contacto-"+a.dataset.sol,"Botão: "+a.textContent.trim()+" ("+a.dataset.sol+")");}});
 document.querySelectorAll('details[id^="s-"]').forEach(d=>d.addEventListener("toggle",()=>{if(d.open){etapa(3);conta("abriu-"+d.id.slice(2),"Abriu a solução: "+O[d.id.slice(2)].n);}}));
+(()=>{const d=document.querySelector("dialog.kd-d");if(!d||!d.showModal)return;const v=d.querySelector(".kd-v"),im=v.querySelector("img"),tx=d.querySelector("p");let c=0;
+const ver=i=>{c=(i+KP.length)%KP.length;const x=KP[c];im.src="img/kit-p"+x[0]+".webp";im.alt="Página "+x[0]+" do Kit: "+x[1];tx.innerHTML=(c+1)+" / "+KP.length+" · "+x[1]+'<span class="kd-a"> · arraste para ler</span>';v.scrollTo(0,0);conta("kit-por-dentro-"+x[0],"Ampliou a página "+x[0]+" do Kit");};
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-kp]");if(b){ver(KP.findIndex(x=>x[0]==b.dataset.kp));d.showModal();v.scrollTo(0,0);}});
+d.querySelector(".pv").onclick=()=>ver(c-1);d.querySelector(".nx").onclick=()=>ver(c+1);d.querySelector(".x").onclick=()=>d.close();
+d.addEventListener("click",e=>{if(e.target===d)d.close();});})();
 // contacto deixado depois das duas perguntas: chega por e-mail (Web3Forms), com o que a pessoa escolheu
 const lerContacto=v=>{v=v.trim();const n=v.replace(/[^\d]/g,"");
 if(/^[+(\d][\d\s().\-]*$/.test(v)&&n.length>=9&&n.length<=15){const w=/^(\+|00)/.test(v)?n.replace(/^00/,""):n.length===9?"351"+n:n.length<=11?"55"+n:n;return{c:v,l:"https://wa.me/"+w};}
